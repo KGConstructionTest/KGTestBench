@@ -111,9 +111,8 @@ def row_disagreements(row: pd.Series) -> list[tuple[str, str, str]]:
 
 
 def export_rows(relationships: pd.DataFrame) -> pd.DataFrame:
-    """Keep each source occurrence, with its provenance outside the CSV columns."""
+    """Keep each source occurrence in the CSV, including repeated triples."""
     rows = []
-    source_rows = []
     block_count = 1
     for _, source in relationships.sort_values(KEY, kind='stable').iterrows():
         disagreements = row_disagreements(source)
@@ -128,14 +127,9 @@ def export_rows(relationships: pd.DataFrame) -> pd.DataFrame:
             row.update({f'{column}_{number}': value for column, value in zip(BLOCK_COLUMNS, (*values, ''))})
         block_count = max(block_count, len(disagreements))
         rows.append(row)
-        if 'excel_row' in relationships:
-            source_rows.append(int(source['excel_row']))
     columns = BASE_COLUMNS + [f'{column}_{number}'
         for number in range(1, block_count + 1) for column in BLOCK_COLUMNS]
-    result = pd.DataFrame(rows, columns=columns).fillna('')
-    if 'excel_row' in relationships:
-        result.attrs['source_rows'] = source_rows
-    return result
+    return pd.DataFrame(rows, columns=columns).fillna('')
 
 
 def build_export(a1: Path, a2: Path) -> pd.DataFrame:

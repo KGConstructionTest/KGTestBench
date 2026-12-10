@@ -21,7 +21,7 @@ Run each notebook from top to bottom. They run independently and do not modify t
 
 ## Inputs and metrics
 
-Sources: [a1-rdf.xlsx](../data/inter-rater-reliability/a1-rdf.xlsx) and [a2-rdf.xlsx](../data/inter-rater-reliability/a2-rdf.xlsx), worksheet `resultado_template_processado`. Both have 16 columns. The [review_items.json](../data/review_items.json) manifest identifies each item by group and worksheet row, retaining its legacy and current triples so ID corrections do not depend on literal triple equality.
+Sources: [a1-rdf.xlsx](../data/inter-rater-reliability/a1-rdf.xlsx) and [a2-rdf.xlsx](../data/inter-rater-reliability/a2-rdf.xlsx), worksheet `resultado_template_processado`. Both have 16 columns.
 
 Entity, predicate, and direction ratings are in H, J, and L; their correction suggestions are in I, K, and M. N holds semantic fidelity, O comments, and P the complete `rdf_final` graph. **Suggestions are proposals, not verified answers.** Missing source ratings remain missing.
 
@@ -39,13 +39,13 @@ Rating calculations retain the stored assessor judgments; graph overlap is recom
 
 ## Export disagreements
 
-The saved [disagreements.csv](../data/disagreements.csv) preserves the historical cases and cell values. ID corrections do not rewrite that export; the manifest aligns its items with the current workbooks.
+The saved [disagreements.csv](../data/disagreements.csv) is regenerated from the current a1/a2 workbooks, using their stored IDs, judgments, suggestions and snake_case predicates. Its 15 columns describe 215 reviewed items. Corrected triples can repeat and remain separate rows. The notebook compares the CSV source fields and row order directly with a fresh export from the workbooks, allowing manual `decision_N` values.
 
 ```powershell
-python ExamReview/export_disagreements.py --output data/disagreements-current.csv
+python ExamReview/export_disagreements.py --overwrite
 ```
 
-This optional command creates a separate export from the corrected workbooks. Notebook reruns only read the preserved `disagreements.csv`; existing files are protected from overwrite by default.
+The exporter protects existing files by default; `--overwrite` regenerates the saved CSV and starts with blank `decision_N` fields. Preserve filled manual decisions before replacing a reviewed export. Notebook reruns read and validate the saved CSV without modifying it; keep its row order when entering manual decisions.
 
 ## Tests
 
