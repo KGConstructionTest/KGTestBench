@@ -60,7 +60,7 @@ class GoldVerdictTests(unittest.TestCase):
                 self.assertEqual(result.type, "SELECT")
                 self.assertEqual(json.loads(row["result"]), sorted({answer[0].n3() for answer in result}))
             self.assertEqual(json.loads(rows[0]["result"]), ['"Neighbor"@en'])
-            self.assertEqual(json.loads(rows[1]["result"]), ["<https://example.org/link>"])
+            self.assertEqual(json.loads(rows[1]["result"]), ['"link"'])
             self.assertEqual(json.loads(rows[2]["result"]), ["<https://example.org/b>"])
 
     def test_original_text_covers_both_candidates_in_source_order(self):
@@ -70,9 +70,9 @@ class GoldVerdictTests(unittest.TestCase):
         sources[0]["description"] = "Stale combined description must not replace candidate text."
         before = json.dumps(sources)
         rows = generate_verdicts([{"identifier": "Example_Group", "rdf": rdf}], sources)
-        self.assertEqual(len(rows), 6)
+        self.assertEqual(len(rows), 4)  # Neither description identifies a named ID target.
         self.assertEqual({row["text"] for row in rows}, {'First source, "quoted".\n Second source.'})
-        self.assertEqual(rows[3]["identifier"], "Example_Group_02_01")
+        self.assertEqual(rows[2]["identifier"], "Example_Group_02_01")
         self.assertEqual(json.dumps(sources), before)
 
     def test_graphs_are_isolated_and_input_order_is_irrelevant(self):
@@ -83,9 +83,12 @@ class GoldVerdictTests(unittest.TestCase):
         self.assertEqual(json.loads(rows[0]["result"]), ['"Neighbor"@en'])
         self.assertEqual(json.loads(rows[3]["result"]), ['"Other"@en'])
 
-    def test_empty_answers_are_rejected_with_question_identifier(self):
-        with self.assertRaisesRegex(ValueError, "A_01_01: query returned no answers"):
-            generate_verdicts([{"identifier": "A", "rdf": RDF.replace('ex:b rdfs:label "Neighbor"@en .', '')}], sources_for("A"))
+    def test_unlabeled_neighbor_returns_iri_without_arbitrary_id_target(self):
+        rdf = RDF.replace('ex:b rdfs:label "Neighbor"@en .', '')
+        rows = generate_verdicts([{"identifier": "A", "rdf": rdf}], sources_for("A"))
+        self.assertEqual([row["sparql_type"] for row in rows], ["entities", "predicates"])
+        self.assertEqual(json.loads(rows[0]["result"]), ["<https://example.org/b>"])
+        self.assertTrue(all(row["rdf"] == rdf for row in rows))
 
     def test_original_text_selects_target_but_answers_use_golden_graph(self):
         rdf = RDF + '''
@@ -111,7 +114,7 @@ ex:extra ex:link ex:b .
             metadata = Path(directory) / "sources.json"
             metadata.write_text(json.dumps(sources_for("A")), encoding="utf-8")
             for records in ([], [{}], [{"identifier": "A", "rdf": "invalid"}],
-                            [{"identifier": "A", "rdf": RDF.replace('ex:b rdfs:label "Neighbor"@en .', '')}],
+                            [{"identifier": "A", "rdf": RDF.replace('; ex:link ex:b', '')}],
                             [{"identifier": "A", "rdf": RDF}] * 2):
                 source.write_text(json.dumps(records), encoding="utf-8")
                 with self.assertRaises(ValueError):

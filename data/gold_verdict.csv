@@ -40,24 +40,41 @@ wd:Q624902 rdfs:label ""online advertising""@en .
 wd:Q6881511 rdfs:label ""enterprise""@en .
 
 ",Which entities are directly linked to Amazon?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q3884> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q3884> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Amazon"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Amazon""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q3884> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q3884> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Amazon"")) } }
 }
-ORDER BY ?answer",entities,"[""\""Brazil\""@en"", ""\""artificial intelligence\""@en"", ""\""cloud computing\""@en"", ""\""e-commerce\""@en"", ""\""enterprise\""@en"", ""\""entertainment\""@en"", ""\""online advertising\""@en"", ""\""streaming media\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""artificial intelligence\""@en"", ""\""cloud computing\""@en"", ""\""e-commerce\""@en"", ""\""enterprise\""@en"", ""\""entertainment\""@en"", ""\""online advertising\""@en"", ""\""streaming media\""@en""]"
 Amazon_01_02,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -99,23 +116,28 @@ wd:Q624902 rdfs:label ""online advertising""@en .
 wd:Q6881511 rdfs:label ""enterprise""@en .
 
 ",Which predicates directly link entities to Amazon?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q3884> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q3884> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Amazon"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Amazon""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q3884> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q3884> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Amazon"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_of>"", ""<https://example.org/wikidata-description/engage>"", ""<https://example.org/wikidata-description/engage_in>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""engage\"""", ""\""engage_in\""""]"
 Amazon_01_03,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -156,13 +178,34 @@ wd:Q624902 rdfs:label ""online advertising""@en .
 
 wd:Q6881511 rdfs:label ""enterprise""@en .
 
-",Is the entity Amazon directly linked to e-commerce?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Amazon directly linked to e-commerce?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q3884> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q484847> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q3884> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q3884"", ""Q3884""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q484847> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q484847"", ""Q484847""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q484847>""]"
 Amazon_02_01,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -206,22 +249,39 @@ wd:Q624902 rdfs:label ""online advertising""@en .
 wd:Q6881511 rdfs:label ""enterprise""@en .
 
 ",Which entities are directly linked to Amazonas?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q40040> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q40040> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Amazonas"", ""i""))
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Amazonas""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q40040> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q40040> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Amazonas"")) } }
+}
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
     }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
 }
 ORDER BY ?answer",entities,"[""\""Brazil\""@en""]"
 Amazon_02_02,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -265,23 +325,28 @@ wd:Q624902 rdfs:label ""online advertising""@en .
 wd:Q6881511 rdfs:label ""enterprise""@en .
 
 ",Which predicates directly link entities to Amazonas?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q40040> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q40040> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Amazonas"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Amazonas""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q40040> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q40040> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Amazonas"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be_of>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be_of\""""]"
 Amazon_02_03,"Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, entertainment, and artificial intelligence. Amazonas is a state of Brazil, located in the North Region in the north-western corner of the country. It is the largest Brazilian state by area and the ninth-largest country subdivision in the world with an area of 1,570,745.7 square kilometers.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -322,13 +387,34 @@ wd:Q624902 rdfs:label ""online advertising""@en .
 
 wd:Q6881511 rdfs:label ""enterprise""@en .
 
-",Is the entity Amazonas directly linked to Brazil?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Amazonas directly linked to Brazil?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q40040> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q155> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q40040> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q40040"", ""Q40040""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q155> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q155"", ""Q155""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q155>""]"
 Forest_Woodland_01_01,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -373,22 +459,39 @@ wd:Q724915 rdfs:label ""Ashburton""@en .
 wd:Q739432 rdfs:label ""Teignbridge""@en .
 
 ",Which entities are directly linked to Forest?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q72946> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q72946> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Forest"", ""i""))
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Forest""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q72946> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q72946> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Forest"")) } }
+}
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
     }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
 }
 ORDER BY ?answer",entities,"[""\""Brussels-Capital Region\""@en""]"
 Forest_Woodland_01_02,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -433,23 +536,28 @@ wd:Q724915 rdfs:label ""Ashburton""@en .
 wd:Q739432 rdfs:label ""Teignbridge""@en .
 
 ",Which predicates directly link entities to Forest?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q72946> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q72946> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Forest"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Forest""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q72946> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q72946> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Forest"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be_of>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be_of\""""]"
 Forest_Woodland_01_03,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -491,13 +599,34 @@ wd:Q724915 rdfs:label ""Ashburton""@en .
 
 wd:Q739432 rdfs:label ""Teignbridge""@en .
 
-",Is the entity Forest directly linked to Brussels-Capital Region?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Forest directly linked to Brussels-Capital Region?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q72946> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q240> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q72946> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q72946"", ""Q72946""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q240> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q240"", ""Q240""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q240>""]"
 Forest_Woodland_02_01,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -542,22 +671,39 @@ wd:Q724915 rdfs:label ""Ashburton""@en .
 wd:Q739432 rdfs:label ""Teignbridge""@en .
 
 ",Which entities are directly linked to Woodland?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q2615722> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q2615722> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Woodland"", ""i""))
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Woodland""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q2615722> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q2615722> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Woodland"")) } }
+}
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
     }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
 }
 ORDER BY ?answer",entities,"[""\""Ashburton\""@en"", ""\""Teignbridge\""@en"", ""\""east\""@en"", ""\""hamlet\""@en""]"
 Forest_Woodland_02_02,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -602,23 +748,28 @@ wd:Q724915 rdfs:label ""Ashburton""@en .
 wd:Q739432 rdfs:label ""Teignbridge""@en .
 
 ",Which predicates directly link entities to Woodland?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q2615722> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q2615722> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Woodland"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Woodland""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q2615722> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q2615722> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Woodland"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_in>"", ""<https://example.org/wikidata-description/lie>"", ""<https://example.org/wikidata-description/lie_of>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""lie\"""", ""\""lie_of\""""]"
 Forest_Woodland_02_03,"Forest or Vorst, is one of the 19 municipalities of the Brussels-Capital Region, Belgium. Located in the southern part of the region, it is bordered by Anderlecht, Ixelles, Uccle, and Saint-Gilles, as well as the Flemish municipality of Drogenbos. Woodland is a small hamlet and civil parish in Teignbridge, Devon, England. The parish lies just east of the town of Ashburton; the hamlet is about 2.25 miles from the town.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -660,13 +811,34 @@ wd:Q724915 rdfs:label ""Ashburton""@en .
 
 wd:Q739432 rdfs:label ""Teignbridge""@en .
 
-",Is the entity Woodland directly linked to hamlet?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Woodland directly linked to hamlet?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q2615722> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q5084> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q2615722> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q2615722"", ""Q2615722""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q5084> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q5084"", ""Q5084""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q5084>""]"
 House_Building_01_01,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -719,24 +891,41 @@ wd:Q811979 rdfs:label ""built structure""@en .
 wd:Q83180 rdfs:label ""roof""@en .
 
 ",Which entities are directly linked to house?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q3947> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q3947> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""house"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""house""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q3947> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q3947> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""house"")) } }
 }
-ORDER BY ?answer",entities,"[""\""building\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""building\""@en"", ""<http://www.wikidata.org/entity/Q173725>"", ""<http://www.wikidata.org/entity/Q723897>""]"
 House_Building_01_02,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -787,23 +976,28 @@ wd:Q811979 rdfs:label ""built structure""@en .
 wd:Q83180 rdfs:label ""roof""@en .
 
 ",Which predicates directly link entities to house?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q3947> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q3947> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""house"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""house""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q3947> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q3947> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""house"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/outfit>"", ""<https://example.org/wikidata-description/range_in>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""outfit\"""", ""\""range_in\""""]"
 House_Building_01_03,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -853,13 +1047,34 @@ wd:Q811979 rdfs:label ""built structure""@en .
 
 wd:Q83180 rdfs:label ""roof""@en .
 
-",Is the entity house directly linked to building?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity house directly linked to building?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q3947> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q41176> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q3947> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q3947"", ""Q3947""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q41176> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q41176"", ""Q41176""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q41176>""]"
 House_Building_02_01,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -912,24 +1127,41 @@ wd:Q811979 rdfs:label ""built structure""@en .
 wd:Q83180 rdfs:label ""roof""@en .
 
 ",Which entities are directly linked to building?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q41176> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q41176> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""building"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""building""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q41176> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q41176> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""building"")) } }
 }
-ORDER BY ?answer",entities,"[""\""built structure\""@en"", ""\""history\""@en"", ""\""house\""@en"", ""\""roof\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""built structure\""@en"", ""\""history\""@en"", ""\""house\""@en"", ""\""roof\""@en"", ""<http://www.wikidata.org/entity/Q14859560>"", ""<http://www.wikidata.org/entity/Q1575388>"", ""<http://www.wikidata.org/entity/Q2574811>""]"
 House_Building_02_02,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -980,23 +1212,28 @@ wd:Q811979 rdfs:label ""built structure""@en .
 wd:Q83180 rdfs:label ""roof""@en .
 
 ",Which predicates directly link entities to building?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q41176> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q41176> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""building"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""building""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q41176> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q41176> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""building"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/adapt_in>"", ""<https://example.org/wikidata-description/adapt_throughout>"", ""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_with>"", ""<https://example.org/wikidata-description/land>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""adapt_in\"""", ""\""adapt_throughout\"""", ""\""be\"""", ""\""be_with\"""", ""\""land\""""]"
 House_Building_02_03,"A house is a residential building. It may range in complexity from a rudimentary hut to a complex structure of wood, masonry, concrete or other material, outfitted with plumbing, electrical, and heating, ventilation, and air conditioning systems. A building or edifice is an enclosed structure with a roof, walls and often windows, usually standing permanently in one place, such as a house or factory. Buildings come in a variety of sizes, shapes, and functions, and have been adapted throughout history in response to numerous factors, from available building materials to weather conditions, land prices, ground conditions, specific uses, prestige, and aesthetic reasons.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1046,13 +1283,34 @@ wd:Q811979 rdfs:label ""built structure""@en .
 
 wd:Q83180 rdfs:label ""roof""@en .
 
-",Is the entity building directly linked to roof?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity building directly linked to roof?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q41176> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q83180> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q41176> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q41176"", ""Q41176""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q83180> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q83180"", ""Q83180""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q83180>""]"
 Lake_Pond_01_01,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -1095,24 +1353,41 @@ wd:Q7150 rdfs:label ""ecology""@en .
 wd:Q930412 rdfs:label ""depth""@en .
 
 ",Which entities are directly linked to lake?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q23397> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q23397> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""lake"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""lake""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q23397> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q23397> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""lake"")) } }
 }
-ORDER BY ?answer",entities,"[""\""Dry\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Dry\""@en"", ""<http://www.wikidata.org/entity/Q12581627>""]"
 Lake_Pond_01_02,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1153,23 +1428,28 @@ wd:Q7150 rdfs:label ""ecology""@en .
 wd:Q930412 rdfs:label ""depth""@en .
 
 ",Which predicates directly link entities to lake?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q23397> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q23397> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""lake"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""lake""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q23397> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q23397> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""lake"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/surround_by>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""surround_by\""""]"
 Lake_Pond_01_03,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1209,13 +1489,34 @@ wd:Q7150 rdfs:label ""ecology""@en .
 
 wd:Q930412 rdfs:label ""depth""@en .
 
-",Is the entity lake directly linked to Dry?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity lake directly linked to Dry?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q23397> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q1470363> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q23397> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q23397"", ""Q23397""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q1470363> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q1470363"", ""Q1470363""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q1470363>""]"
 Lake_Pond_02_01,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -1258,24 +1559,41 @@ wd:Q7150 rdfs:label ""ecology""@en .
 wd:Q930412 rdfs:label ""depth""@en .
 
 ",Which entities are directly linked to pond?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q12719646> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q12719646> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""pond"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""pond""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q12719646> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q12719646> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""pond"")) } }
 }
-ORDER BY ?answer",entities,"[""\""depth\""@en"", ""\""ecology\""@en"", ""\""vegetation\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""depth\""@en"", ""\""ecology\""@en"", ""\""vegetation\""@en"", ""<http://www.wikidata.org/entity/Q11573>"", ""<http://www.wikidata.org/entity/Q12581627>"", ""<http://www.wikidata.org/entity/Q42817>""]"
 Lake_Pond_02_02,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1316,23 +1634,28 @@ wd:Q7150 rdfs:label ""ecology""@en .
 wd:Q930412 rdfs:label ""depth""@en .
 
 ",Which predicates directly link entities to pond?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q12719646> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q12719646> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""pond"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""pond""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q12719646> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q12719646> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""pond"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/cover_by>"", ""<https://example.org/wikidata-description/distinguish>"", ""<https://example.org/wikidata-description/have>"", ""<https://example.org/wikidata-description/pool>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""cover_by\"""", ""\""distinguish\"""", ""\""have\"""", ""\""pool\""""]"
 Lake_Pond_02_03,"A lake is often a naturally occurring, relatively large and fixed body of water on or near the Earth's surface. It is localized in a basin or interconnected basins surrounded by dry land. A pond is a small, still, land-based body of water formed by pooling inside a depression, either naturally or artificially. A pond is smaller than a lake and there are no official criteria distinguishing the two, although defining a pond to be less than 5 hectares in area, less than 5 metres in depth and with less than 30% of its area covered by emergent vegetation helps in distinguishing the ecology of ponds from those of lakes and wetlands.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1372,13 +1695,34 @@ wd:Q7150 rdfs:label ""ecology""@en .
 
 wd:Q930412 rdfs:label ""depth""@en .
 
-",Is the entity pond directly linked to depth?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity pond directly linked to depth?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q12719646> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q930412> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q12719646> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q12719646"", ""Q12719646""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q930412> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q930412"", ""Q930412""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q930412>""]"
 Mercury_01_01,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -1426,24 +1770,41 @@ wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
 wd:Q82794 rdfs:label ""region""@en .
 
 ",Which entities are directly linked to Mercury (automobile)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q613883> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q613883> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Mercury"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Mercury""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q613883> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q613883> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Mercury"")) } }
 }
-ORDER BY ?answer",entities,"[""\""1938\""@en"", ""\""2011\""@en"", ""\""Albertville\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""\""commune of France\""@en"", ""\""region\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""1938\""@en"", ""\""2011\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""<http://www.wikidata.org/entity/Q175081>"", ""<http://www.wikidata.org/entity/Q6881511>""]"
 Mercury_01_02,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1489,23 +1850,28 @@ wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
 wd:Q82794 rdfs:label ""region""@en .
 
 ",Which predicates directly link entities to Mercury (automobile)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q613883> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q613883> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Mercury"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Mercury""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q613883> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q613883> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Mercury"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_in>"", ""<https://example.org/wikidata-description/be_of>"", ""<https://example.org/wikidata-description/be_to>"", ""<https://example.org/wikidata-description/bridge>"", ""<https://example.org/wikidata-description/create_by>"", ""<https://example.org/wikidata-description/create_in>"", ""<https://example.org/wikidata-description/produce_between>"", ""<https://example.org/wikidata-description/produce_by>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be_of\"""", ""\""bridge\"""", ""\""create_by\"""", ""\""create_in\"""", ""\""produce_between\"""", ""\""produce_by\""""]"
 Mercury_01_03,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1550,13 +1916,34 @@ wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
 
 wd:Q82794 rdfs:label ""region""@en .
 
-",Is the entity Mercury (automobile) directly linked to 2011?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Mercury (automobile) directly linked to 2011?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q613883> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q1994> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q613883> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q613883"", ""Q613883""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q1994> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q1994"", ""Q1994""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q1994>""]"
 Mercury_02_01,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -1604,24 +1991,41 @@ wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
 wd:Q82794 rdfs:label ""region""@en .
 
 ","Which entities are directly linked to Mercury, Savoie?","PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q1231263> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q1231263> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Mercury"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Mercury""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q1231263> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q1231263> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Mercury"")) } }
 }
-ORDER BY ?answer",entities,"[""\""1938\""@en"", ""\""2011\""@en"", ""\""Albertville\""@en"", ""\""Edsel Bryant Ford\""@en"", ""\""car\""@en"", ""\""commune of France\""@en"", ""\""region\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Albertville\""@en"", ""\""commune of France\""@en"", ""\""region\""@en"", ""<http://www.wikidata.org/entity/Q2828331>""]"
 Mercury_02_02,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1667,23 +2071,28 @@ wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
 wd:Q82794 rdfs:label ""region""@en .
 
 ","Which predicates directly link entities to Mercury, Savoie?","PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q1231263> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q1231263> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Mercury"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Mercury""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q1231263> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q1231263> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Mercury"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_in>"", ""<https://example.org/wikidata-description/be_of>"", ""<https://example.org/wikidata-description/be_to>"", ""<https://example.org/wikidata-description/bridge>"", ""<https://example.org/wikidata-description/create_by>"", ""<https://example.org/wikidata-description/create_in>"", ""<https://example.org/wikidata-description/produce_between>"", ""<https://example.org/wikidata-description/produce_by>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""be_of\"""", ""\""be_to\""""]"
 Mercury_02_03,"Mercury was a brand of medium-priced automobiles that was produced by American manufacturer Ford Motor Company between the 1939 and 2011 motor years. Created by Edsel Ford in 1938, Mercury was established to bridge the gap between the Ford and Lincoln model lines within the Ford Motor Company. Mercury is a commune close to Albertville in the Savoie département in the Auvergne-Rhône-Alpes region in south-eastern France. It is part of the urban area of Albertville.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1728,13 +2137,34 @@ wd:Q552844 rdfs:label ""Edsel Bryant Ford""@en .
 
 wd:Q82794 rdfs:label ""region""@en .
 
-","Is the entity Mercury, Savoie directly linked to Albertville?","SELECT DISTINCT ?answer
-WHERE {
+","Is the entity Mercury, Savoie directly linked to Albertville?","SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q1231263> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q159469> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q1231263> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q1231263"", ""Q1231263""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q159469> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q159469"", ""Q159469""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q159469>""]"
 Mountain_Hill_01_01,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -1776,22 +2206,39 @@ wd:Q7201252 rdfs:label ""planetary surface""@en .
 wd:Q9344831 rdfs:label ""Steep""@en .
 
 ",Which entities are directly linked to mountain?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q8502> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q8502> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""mountain"", ""i""))
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""mountain""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q8502> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q8502> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""mountain"")) } }
+}
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
     }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
 }
 ORDER BY ?answer",entities,"[""\""Steep\""@en"", ""\""bedrock\""@en"", ""\""hill\""@en"", ""\""part\""@en"", ""\""planetary surface\""@en""]"
 Mountain_Hill_01_02,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -1833,23 +2280,28 @@ wd:Q7201252 rdfs:label ""planetary surface""@en .
 wd:Q9344831 rdfs:label ""Steep""@en .
 
 ",Which predicates directly link entities to mountain?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q8502> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q8502> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""mountain"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""mountain""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q8502> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q8502> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""mountain"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_of>"", ""<https://example.org/wikidata-description/consider_than>"", ""<https://example.org/wikidata-description/expose>"", ""<https://example.org/wikidata-description/have>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""consider_than\"""", ""\""expose\"""", ""\""have\""""]"
 Mountain_Hill_01_03,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1888,13 +2340,34 @@ wd:Q7201252 rdfs:label ""planetary surface""@en .
 
 wd:Q9344831 rdfs:label ""Steep""@en .
 
-",Is the entity mountain directly linked to Steep?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity mountain directly linked to Steep?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q8502> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q9344831> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q8502> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q8502"", ""Q8502""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q9344831> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q9344831"", ""Q9344831""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q9344831>""]"
 Mountain_Hill_02_01,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -1936,24 +2409,41 @@ wd:Q7201252 rdfs:label ""planetary surface""@en .
 wd:Q9344831 rdfs:label ""Steep""@en .
 
 ",Which entities are directly linked to Hill?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q973239> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q973239> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Hill"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Hill""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q973239> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q973239> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Hill"")) } }
 }
-ORDER BY ?answer",entities,"[""\""England\""@en"", ""\""United States\""@en"", ""\""mountain\""@en"", ""\""thirty-sixth\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""England\""@en"", ""\""United States\""@en"", ""\""thirty-sixth\""@en""]"
 Mountain_Hill_02_02,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -1993,23 +2483,28 @@ wd:Q7201252 rdfs:label ""planetary surface""@en .
 wd:Q9344831 rdfs:label ""Steep""@en .
 
 ",Which predicates directly link entities to Hill?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q973239> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q973239> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Hill"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Hill""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q973239> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q973239> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Hill"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_in>"", ""<https://example.org/wikidata-description/be_of>"", ""<https://example.org/wikidata-description/consider_than>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""be_of\""""]"
 Mountain_Hill_02_03,"A mountain is an elevated portion of the surface of a planet, generally with steep sides that show significant exposed bedrock. Although there are no universally accepted definitions, a mountain is usually considered higher than a hill. Hill is a surname of English and Scottish origin, meaning. It is the 36th most common surname in England, the 18th common surname in Scotland, and the 37th most common surname in the United States.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2048,13 +2543,34 @@ wd:Q7201252 rdfs:label ""planetary surface""@en .
 
 wd:Q9344831 rdfs:label ""Steep""@en .
 
-",Is the entity Hill directly linked to England?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Hill directly linked to England?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q973239> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q21> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q973239> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q973239"", ""Q973239""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q21> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q21"", ""Q21""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q21>""]"
 Python_01_01,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -2115,24 +2631,41 @@ wd:Q6887 rdfs:label ""1803""@en .
 wd:Q79872 rdfs:label ""object-oriented programming""@en .
 
 ",Which entities are directly linked to Python (programming language)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q28865> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q28865> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Python"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Python""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q28865> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q28865> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Python"")) } }
 }
-ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en""]"
 Python_01_02,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2191,23 +2724,28 @@ wd:Q6887 rdfs:label ""1803""@en .
 wd:Q79872 rdfs:label ""object-oriented programming""@en .
 
 ",Which predicates directly link entities to Python (programming language)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q28865> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q28865> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Python"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Python""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q28865> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q28865> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Python"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_native_to>"", ""<https://example.org/wikidata-description/constrict>"", ""<https://example.org/wikidata-description/constrict_in>"", ""<https://example.org/wikidata-description/program_on>"", ""<https://example.org/wikidata-description/propose_for>"", ""<https://example.org/wikidata-description/propose_in>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""program_on\""""]"
 Python_01_03,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2265,13 +2803,34 @@ wd:Q6887 rdfs:label ""1803""@en .
 
 wd:Q79872 rdfs:label ""object-oriented programming""@en .
 
-",Is the entity Python (programming language) directly linked to object-oriented programming?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Python (programming language) directly linked to object-oriented programming?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q28865> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q79872> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q28865> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q28865"", ""Q28865""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q79872> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q79872"", ""Q79872""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q79872>""]"
 Python_02_01,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -2332,24 +2891,41 @@ wd:Q6887 rdfs:label ""1803""@en .
 wd:Q79872 rdfs:label ""object-oriented programming""@en .
 
 ",Which entities are directly linked to Python (genus)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q271218> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q271218> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Python"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Python""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q271218> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q271218> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Python"")) } }
 }
-ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""high-level programming language\""@en"", ""\""object-oriented programming\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""1803\""@en"", ""\""Eastern Hemisphere\""@en"", ""\""genus\""@en"", ""\""hemisphere of the Earth\""@en"", ""\""snake\""@en"", ""\""subtropics\""@en"", ""\""tropics\""@en"", ""<http://www.wikidata.org/entity/Q184018>"", ""<http://www.wikidata.org/entity/Q3437312>""]"
 Python_02_02,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2408,23 +2984,28 @@ wd:Q6887 rdfs:label ""1803""@en .
 wd:Q79872 rdfs:label ""object-oriented programming""@en .
 
 ",Which predicates directly link entities to Python (genus)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q271218> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q271218> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Python"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Python""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q271218> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q271218> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Python"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_native_to>"", ""<https://example.org/wikidata-description/constrict>"", ""<https://example.org/wikidata-description/constrict_in>"", ""<https://example.org/wikidata-description/program_on>"", ""<https://example.org/wikidata-description/propose_for>"", ""<https://example.org/wikidata-description/propose_in>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_native_to\"""", ""\""constrict\"""", ""\""constrict_in\"""", ""\""propose_for\"""", ""\""propose_in\""""]"
 Python_02_03,"Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing. Python is a genus of constricting snakes in the Pythonidae family native to the tropics and subtropics of the Eastern Hemisphere. The name python was proposed by François Marie Daudin in 1803 for non-venomous flecked snakes.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2482,13 +3063,34 @@ wd:Q6887 rdfs:label ""1803""@en .
 
 wd:Q79872 rdfs:label ""object-oriented programming""@en .
 
-",Is the entity Python (genus) directly linked to genus?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Python (genus) directly linked to genus?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q271218> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q34740> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q271218> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q271218"", ""Q271218""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q34740> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q34740"", ""Q34740""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q34740>""]"
 River_Stream_01_01,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -2536,24 +3138,41 @@ wd:Q752112 rdfs:label ""surface water""@en .
 wd:Q9430 rdfs:label ""ocean""@en .
 
 ",Which entities are directly linked to river?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q4022> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q4022> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""river"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""river""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q4022> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q4022> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""river"")) } }
 }
-ORDER BY ?answer",entities,"[""\""dryness\""@en"", ""\""lake\""@en"", ""\""land\""@en"", ""\""ocean\""@en"", ""\""stream\""@en"", ""\""water\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""dryness\""@en"", ""\""lake\""@en"", ""\""land\""@en"", ""\""ocean\""@en"", ""\""stream\""@en"", ""\""water\""@en"", ""<http://www.wikidata.org/entity/Q12142910>"", ""<http://www.wikidata.org/entity/Q15324>""]"
 River_Stream_01_02,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2599,23 +3218,28 @@ wd:Q752112 rdfs:label ""surface water""@en .
 wd:Q9430 rdfs:label ""ocean""@en .
 
 ",Which predicates directly link entities to river?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q4022> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q4022> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""river"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""river""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q4022> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q4022> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""river"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_of>"", ""<https://example.org/wikidata-description/flow_on>"", ""<https://example.org/wikidata-description/flow_towards>"", ""<https://example.org/wikidata-description/inside>"", ""<https://example.org/wikidata-description/run>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""flow_on\"""", ""\""flow_towards\"""", ""\""inside\"""", ""\""run\""""]"
 River_Stream_01_03,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2660,13 +3284,34 @@ wd:Q752112 rdfs:label ""surface water""@en .
 
 wd:Q9430 rdfs:label ""ocean""@en .
 
-",Is the entity river directly linked to stream?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity river directly linked to stream?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q4022> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q47521> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q4022> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q4022"", ""Q4022""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q47521> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q47521"", ""Q47521""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q47521>""]"
 River_Stream_02_01,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -2714,24 +3359,41 @@ wd:Q752112 rdfs:label ""surface water""@en .
 wd:Q9430 rdfs:label ""ocean""@en .
 
 ",Which entities are directly linked to stream?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q47521> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q47521> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""stream"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""stream""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q47521> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q47521> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""stream"")) } }
 }
-ORDER BY ?answer",entities,"[""\""bank\""@en"", ""\""channel\""@en"", ""\""river\""@en"", ""\""surface water\""@en"", ""\""watercourse\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""bank\""@en"", ""\""channel\""@en"", ""\""river\""@en"", ""\""surface water\""@en"", ""\""watercourse\""@en"", ""<http://www.wikidata.org/entity/Q15324>"", ""<http://www.wikidata.org/entity/Q1704572>""]"
 River_Stream_02_02,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2777,23 +3439,28 @@ wd:Q752112 rdfs:label ""surface water""@en .
 wd:Q9430 rdfs:label ""ocean""@en .
 
 ",Which predicates directly link entities to stream?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q47521> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q47521> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""stream"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""stream""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q47521> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q47521> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""stream"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_of>"", ""<https://example.org/wikidata-description/flow_of>"", ""<https://example.org/wikidata-description/flow_within>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\"""", ""\""flow_of\"""", ""\""flow_within\""""]"
 River_Stream_02_03,"A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. A stream is a continuous body of surface water flowing within the bed and banks of a channel. The channel is a watercourse, although the watercourse may be seasonally or periodically dry.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2838,13 +3505,34 @@ wd:Q752112 rdfs:label ""surface water""@en .
 
 wd:Q9430 rdfs:label ""ocean""@en .
 
-",Is the entity stream directly linked to surface water?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity stream directly linked to surface water?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q47521> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q752112> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q47521> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q47521"", ""Q47521""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q752112> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q752112"", ""Q752112""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q752112>""]"
 Saturn_01_01,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -2897,24 +3585,41 @@ wd:Q933726 rdfs:label ""Roman""@en .
 wd:Q95074 rdfs:label ""character""@en .
 
 ",Which entities are directly linked to Saturn (mythology)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q134388> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q134388> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Saturn"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Saturn""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q134388> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q134388> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Saturn"")) } }
 }
-ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""character\""@en"", ""<http://www.wikidata.org/entity/Q1002697>"", ""<http://www.wikidata.org/entity/Q24238946>""]"
 Saturn_01_02,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -2965,23 +3670,28 @@ wd:Q933726 rdfs:label ""Roman""@en .
 wd:Q95074 rdfs:label ""character""@en .
 
 ",Which predicates directly link entities to Saturn (mythology)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q134388> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q134388> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Saturn"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Saturn""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q134388> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q134388> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Saturn"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_in>"", ""<https://example.org/wikidata-description/describe>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\"""", ""\""describe\""""]"
 Saturn_01_03,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3031,13 +3741,34 @@ wd:Q933726 rdfs:label ""Roman""@en .
 
 wd:Q95074 rdfs:label ""character""@en .
 
-",Is the entity Saturn (mythology) directly linked to Roman?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Saturn (mythology) directly linked to Roman?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q134388> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q933726> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q134388> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q134388"", ""Q134388""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q933726> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q933726"", ""Q933726""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q933726>""]"
 Saturn_02_01,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -3090,24 +3821,41 @@ wd:Q933726 rdfs:label ""Roman""@en .
 wd:Q95074 rdfs:label ""character""@en .
 
 ",Which entities are directly linked to Saturn (http://www.wikidata.org/entity/Q193)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q193> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q193> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Saturn"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Saturn""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q193> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q193> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Saturn"")) } }
 }
-ORDER BY ?answer",entities,"[""\""Roman\""@en"", ""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""\""character\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""Sixth planet\""@en"", ""\""Solar System\""@en"", ""<http://www.wikidata.org/entity/Q202785>""]"
 Saturn_02_02,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3158,23 +3906,28 @@ wd:Q933726 rdfs:label ""Roman""@en .
 wd:Q95074 rdfs:label ""character""@en .
 
 ",Which predicates directly link entities to Saturn (http://www.wikidata.org/entity/Q193)?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q193> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q193> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Saturn"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Saturn""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q193> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q193> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Saturn"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_in>"", ""<https://example.org/wikidata-description/describe>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_in\""""]"
 Saturn_02_03,"Saturn was a god in ancient Roman religion, and a character in Roman mythology. He was described as a god of time, generation, dissolution, abundance, wealth, agriculture, periodic renewal and liberation. Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is a gas giant, with an average radius of about 9 times that of Earth.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3224,13 +3977,34 @@ wd:Q933726 rdfs:label ""Roman""@en .
 
 wd:Q95074 rdfs:label ""character""@en .
 
-",Is the entity Saturn (http://www.wikidata.org/entity/Q193) directly linked to Sixth planet?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Saturn (http://www.wikidata.org/entity/Q193) directly linked to Sixth planet?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q193> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q7533215> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q193> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q193"", ""Q193""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q7533215> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q7533215"", ""Q7533215""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q7533215>""]"
 Seal_01_01,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -3275,24 +4049,41 @@ wd:Q8269924 rdfs:label ""taxonomy""@en .
 wd:Q8513 rdfs:label ""database""@en .
 
 ",Which entities are directly linked to Seal?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q218091> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q218091> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Seal"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Seal""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q218091> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q218091> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Seal"")) } }
 }
-ORDER BY ?answer",entities,"[""\""award\""@en"", ""\""database\""@en"", ""\""marine life\""@en"", ""\""songwriter\""@en"", ""\""taxonomy\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""award\""@en"", ""\""songwriter\""@en"", ""<http://www.wikidata.org/entity/Q134556>"", ""<http://www.wikidata.org/entity/Q2596417>"", ""<http://www.wikidata.org/entity/Q40292>""]"
 Seal_01_02,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3335,23 +4126,28 @@ wd:Q8269924 rdfs:label ""taxonomy""@en .
 wd:Q8513 rdfs:label ""database""@en .
 
 ",Which predicates directly link entities to Seal?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q218091> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q218091> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""Seal"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""Seal""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q218091> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q218091> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""Seal"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_about>"", ""<https://example.org/wikidata-description/be_of>"", ""<https://example.org/wikidata-description/provide>"", ""<https://example.org/wikidata-description/provide_on>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_of\""""]"
 Seal_01_03,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3393,13 +4189,34 @@ wd:Q8269924 rdfs:label ""taxonomy""@en .
 
 wd:Q8513 rdfs:label ""database""@en .
 
-",Is the entity Seal directly linked to songwriter?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity Seal directly linked to songwriter?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q218091> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q753110> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q218091> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q218091"", ""Q218091""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q753110> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q753110"", ""Q753110""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q753110>""]"
 Seal_02_01,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
@@ -3444,24 +4261,41 @@ wd:Q8269924 rdfs:label ""taxonomy""@en .
 wd:Q8513 rdfs:label ""database""@en .
 
 ",Which entities are directly linked to SeaLifeBase?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?p ?answerEntity . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q7439813> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?answerEntity ?p ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q7439813> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""SeaLifeBase"", ""i""))
-    }
-  )
-  FILTER(isIRI(?answerEntity) || isBlank(?answerEntity))
-  FILTER(?answerEntity != ?subject)
-  ?answerEntity rdfs:label ?answer .
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""SeaLifeBase""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q7439813> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q7439813> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""SeaLifeBase"")) } }
 }
-ORDER BY ?answer",entities,"[""\""database\""@en"", ""\""marine life\""@en"", ""\""taxonomy\""@en""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  OPTIONAL {
+    ?neighbor rdfs:label ?chosenLabel .
+    FILTER(isLiteral(?chosenLabel) && STR(?chosenLabel) != """")
+    FILTER NOT EXISTS {
+      ?neighbor rdfs:label ?betterLabel .
+      FILTER(isLiteral(?betterLabel) && STR(?betterLabel) != """")
+      FILTER(
+        (LANGMATCHES(LANG(?betterLabel), ""en"") && !LANGMATCHES(LANG(?chosenLabel), ""en"")) ||
+        ((LANGMATCHES(LANG(?betterLabel), ""en"") = LANGMATCHES(LANG(?chosenLabel), ""en"")) &&
+         (STR(?betterLabel) < STR(?chosenLabel) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) < LANG(?chosenLabel)) ||
+          (STR(?betterLabel) = STR(?chosenLabel) && LANG(?betterLabel) = LANG(?chosenLabel) &&
+           STR(DATATYPE(?betterLabel)) < STR(DATATYPE(?chosenLabel)))))
+      )
+    }
+  }
+  FILTER(BOUND(?chosenLabel) || isIRI(?neighbor))
+  BIND(COALESCE(?chosenLabel, ?neighbor) AS ?answer)
+}
+ORDER BY ?answer",entities,"[""\""database\""@en"", ""\""marine life\""@en"", ""\""taxonomy\""@en"", ""<http://www.wikidata.org/entity/Q152>""]"
 Seal_02_02,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3504,23 +4338,28 @@ wd:Q8269924 rdfs:label ""taxonomy""@en .
 wd:Q8513 rdfs:label ""database""@en .
 
 ",Which predicates directly link entities to SeaLifeBase?,"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?answer
-WHERE {
-  { ?subject ?answer ?neighbor . }
+SELECT DISTINCT ?answer WHERE {
+{
+  { VALUES ?subject { <http://www.wikidata.org/entity/Q7439813> }
+     FILTER EXISTS { { ?subject ?presentP ?presentO } UNION { ?presentS ?presentP ?subject } } }
   UNION
-  { ?neighbor ?answer ?subject . }
-  FILTER(
-    ?subject = <http://www.wikidata.org/entity/Q7439813> ||
-    EXISTS {
-      ?subject rdfs:label ?label .
-      FILTER(REGEX(STR(?label), ""SeaLifeBase"", ""i""))
-    }
-  )
-  FILTER(isIRI(?neighbor) || isBlank(?neighbor))
-  FILTER(?neighbor != ?subject)
+  { ?subject rdfs:label ?focusLabel .
+     FILTER(isLiteral(?focusLabel) && LCASE(STR(?focusLabel)) = LCASE(""SeaLifeBase""))
+     FILTER NOT EXISTS { { <http://www.wikidata.org/entity/Q7439813> ?exactP ?exactO } UNION { ?exactS ?exactP <http://www.wikidata.org/entity/Q7439813> } }
+     FILTER NOT EXISTS { ?other rdfs:label ?otherLabel .
+       FILTER(?other != ?subject && isLiteral(?otherLabel) && LCASE(STR(?otherLabel)) = LCASE(""SeaLifeBase"")) } }
 }
-ORDER BY ?answer",predicates,"[""<https://example.org/wikidata-description/be>"", ""<https://example.org/wikidata-description/be_about>"", ""<https://example.org/wikidata-description/provide>"", ""<https://example.org/wikidata-description/provide_on>""]"
+  { { ?subject ?predicate ?neighbor . } UNION { ?neighbor ?predicate ?subject . } }
+  FILTER((isIRI(?neighbor) || isBlank(?neighbor)) && ?neighbor != ?subject)
+
+  FILTER(?predicate NOT IN (rdfs:label, rdfs:comment))
+  BIND(REPLACE(STR(?predicate), ""^.*[/#]"", """") AS ?localName)
+  BIND(REPLACE(?localName, ""([A-Z]+)([A-Z][a-z])"", ""$1_$2"") AS ?acronymName)
+  BIND(REPLACE(?acronymName, ""([a-z0-9])([A-Z])"", ""$1_$2"") AS ?wordName)
+  BIND(LCASE(REPLACE(REPLACE(?wordName, ""[_ -]+"", ""_""), ""^_+|_+$"", """")) AS ?snakeName)
+  BIND(?snakeName AS ?answer)
+}
+ORDER BY ?answer",predicates,"[""\""be\"""", ""\""be_about\"""", ""\""provide\"""", ""\""provide_on\""""]"
 Seal_02_03,"Seal Henry Olusegun Olumide Adeola Samuel, known mononymously as Seal, is a British singer, songwriter, and record producer. He is the recipient of three Brit Awards, four Grammy Awards and an MTV Video Music Award, with more than 20 million albums or singles sold. SeaLifeBase is a global online database of information about marine life. It aims to provide key information on the taxonomy, distribution and ecology of all marine species in the world apart from finfish.","@prefix kg: <https://example.org/wikidata-description/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -3562,12 +4401,33 @@ wd:Q8269924 rdfs:label ""taxonomy""@en .
 
 wd:Q8513 rdfs:label ""database""@en .
 
-",Is the entity SeaLifeBase directly linked to database?,"SELECT DISTINCT ?answer
-WHERE {
+",Is the entity SeaLifeBase directly linked to database?,"SELECT DISTINCT ?answer WHERE {
+
   VALUES ?subject { <http://www.wikidata.org/entity/Q7439813> }
   VALUES ?answer { <http://www.wikidata.org/entity/Q8513> }
-  { ?subject ?predicate ?answer . }
+  FILTER(?subject != ?answer)
+{
+  { BIND(<http://www.wikidata.org/entity/Q7439813> AS ?sourceNode) }
   UNION
-  { ?answer ?predicate ?subject . }
+  { ?sourceNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?subject . }
+  UNION
+  { ?sourceNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?sourceNodeIdentifier .
+     FILTER(?sourceNodeIdentifier = ?subject ||
+            (isLiteral(?sourceNodeIdentifier) && STR(?sourceNodeIdentifier) IN (""http://www.wikidata.org/entity/Q7439813"", ""Q7439813""))) }
+  FILTER(isIRI(?sourceNode) || isBlank(?sourceNode))
+}
+{
+  { BIND(<http://www.wikidata.org/entity/Q8513> AS ?targetNode) }
+  UNION
+  { ?targetNode (<http://www.w3.org/2002/07/owl#sameAs>|^<http://www.w3.org/2002/07/owl#sameAs>|<http://schema.org/sameAs>|^<http://schema.org/sameAs>|<https://schema.org/sameAs>|^<https://schema.org/sameAs>) ?answer . }
+  UNION
+  { ?targetNode (<http://schema.org/identifier>|<https://schema.org/identifier>|<http://purl.org/dc/terms/identifier>|<https://example.org/wikidata-description/wikidata_id>) ?targetNodeIdentifier .
+     FILTER(?targetNodeIdentifier = ?answer ||
+            (isLiteral(?targetNodeIdentifier) && STR(?targetNodeIdentifier) IN (""http://www.wikidata.org/entity/Q8513"", ""Q8513""))) }
+  FILTER(isIRI(?targetNode) || isBlank(?targetNode))
+}
+  { { ?sourceNode ?factPredicate ?targetNode . }
+     UNION { ?targetNode ?factPredicate ?sourceNode . } }
+  FILTER(?sourceNode != ?targetNode && ?factPredicate NOT IN (<http://www.w3.org/2000/01/rdf-schema#label>, <http://www.w3.org/2000/01/rdf-schema#comment>, <http://www.w3.org/2002/07/owl#sameAs>, <http://schema.org/sameAs>, <https://schema.org/sameAs>, <http://schema.org/identifier>, <https://schema.org/identifier>, <http://purl.org/dc/terms/identifier>, <https://example.org/wikidata-description/wikidata_id>))
 }
 ORDER BY ?answer",id,"[""<http://www.wikidata.org/entity/Q8513>""]"
