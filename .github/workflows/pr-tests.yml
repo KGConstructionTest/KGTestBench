@@ -1,4 +1,4 @@
-name: KGTestBench source tests
+name: KGTestBench tests
 
 on:
   pull_request:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   tests:
-    name: Offline source unit tests
+    name: Offline unit tests
     runs-on: ubuntu-latest
 
     steps:
@@ -29,5 +29,5 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Run source tests
+      - name: Run unit tests
         run: python -m unittest discover -s tests -p "test_*.py" -v

@@ -21,12 +21,13 @@ The arrows show the workflow sequence. Human reviewers use the source text and R
 ## Components
 
 - `ExamSource.py` orchestrates input loading, Wikidata resolution, and output merging. See [docs/ExamSource.md](./docs/ExamSource.md) for the script's behavior, configuration variables, input format, output schema, and examples.
-- 
+- `ExamPrep.py` extracts relations from the collected descriptions and saves grouped Turtle graphs in `data/exam_prep.json`, using snake_case for local `kg:` predicates. See [docs/ExamPrep.md](./docs/ExamPrep.md) for processing, output and usage.
+
 ## Requirements
 
 - Python 3.10 or newer
-- Internet access to the Wikidata and Wikipedia APIs for source collection; question generation uses local inputs
-- Packages listed in [requirements.txt](./requirements.txt)
+- Internet access to the Wikidata and Wikipedia APIs for source collection and to Wikidata for RDF preparation; question generation uses local inputs
+- Packages listed in [requirements.txt](./requirements.txt): nltk, stopwordsiso, rdflib and python-dotenv
 
 ## Installation
 
@@ -50,6 +51,6 @@ Copy-Item .env.example .env
 Run the local test suite from the `KGTestBench` directory:
 
 ```powershell
-python -m pip install -r requirements-review.txt
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
