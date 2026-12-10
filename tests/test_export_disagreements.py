@@ -207,7 +207,7 @@ class ExportTests(unittest.TestCase):
         for a, b in zip(frames, before):
             pd.testing.assert_frame_equal(a, b)
 
-    def test_repeated_triples_pair_by_excel_row_and_keep_source_rows_outside_csv(self):
+    def test_repeated_triples_pair_by_excel_row_and_serialize_provenance(self):
         base = row()
         frames = []
         for rater in ['a1', 'a2']:
@@ -230,17 +230,26 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(len(result), 2)
         self.assertEqual(result.original_triple.tolist(), [base['tripla_original']] * 2)
         self.assertEqual(result.attrs['source_rows'], [2, 3])
+        self.assertEqual(result.excel_row.tolist(), [2, 3])
         self.assertEqual(result.disagreement_type_1.tolist(), ['Predicate', 'Entity'])
-        self.assertEqual(result.columns.tolist(), export.BASE_COLUMNS + [f'{c}_1' for c in export.BLOCK_COLUMNS])
-        self.assertNotIn('excel_row', result.columns)
+        self.assertEqual(result.columns.tolist(), ['identifier', 'excel_row', 'original_text', 'original_triple']
+                         + [f'{c}_1' for c in export.BLOCK_COLUMNS])
         self.assertNotIn('source_rows', result.columns)
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / 'disagreements.csv'
+            export.write_export(result, output)
+            restored = pd.read_csv(output, encoding='utf-8-sig', dtype=str, keep_default_na=False)
+            self.assertEqual(restored.excel_row.tolist(), ['2', '3'])
+            pd.testing.assert_frame_equal(result.astype(str), restored)
         for actual, original in zip(frames, before):
             pd.testing.assert_frame_equal(actual, original)
         selected = [row(), row()]
         selected[0].update(excel_row=9, predicado_correto_a2=False)
         selected[1].update(excel_row=8, entidade_correta_a2=False)
         self.assertEqual(export.export_rows(pd.DataFrame(selected)).attrs['source_rows'], [9, 8])
-        self.assertEqual(export.export_rows(pd.DataFrame([{**row(), 'excel_row': 7}])).attrs['source_rows'], [])
+        empty = export.export_rows(pd.DataFrame([{**row(), 'excel_row': 7}]))
+        self.assertEqual(empty.attrs['source_rows'], [])
+        self.assertEqual(empty.columns[:2].tolist(), ['identifier', 'excel_row'])
 
 
 if __name__ == '__main__':

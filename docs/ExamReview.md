@@ -39,13 +39,13 @@ Rating calculations retain the stored assessor judgments; graph overlap is recom
 
 ## Export disagreements
 
-The saved [disagreements.csv](../data/disagreements.csv) preserves the historical cases and cell values. ID corrections do not rewrite that export; the manifest aligns its items with the current workbooks.
+The saved [disagreements.csv](../data/disagreements.csv) contains the corrected Wikidata IDs, snake_case predicates and current assessor suggestions. Its 16 columns describe 215 cases that retain their order, disagreement criteria and manual `decision_N` fields. The pair (`identifier`, `excel_row`) identifies the original worksheet item, even when ID corrections make different triples identical. `excel_row` is the worksheet row number, counting the header as row 1.
 
 ```powershell
 python ExamReview/export_disagreements.py --output data/disagreements-current.csv
 ```
 
-This optional command creates a separate export from the corrected workbooks. Notebook reruns only read the preserved `disagreements.csv`; existing files are protected from overwrite by default.
+This command creates a separate export from the current workbooks. Notebook reruns read and validate the saved `disagreements.csv` against those inputs and `review_items.json`; they do not rewrite it. Existing files are protected from overwrite by default. A fresh export starts with blank `decision_N` fields, so retain manual decisions and the existing case order when replacing a CSV used by ExamBoard; its `csv-NNNN` identifiers depend on that order.
 
 ## Tests
 

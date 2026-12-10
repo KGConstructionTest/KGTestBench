@@ -111,9 +111,10 @@ def row_disagreements(row: pd.Series) -> list[tuple[str, str, str]]:
 
 
 def export_rows(relationships: pd.DataFrame) -> pd.DataFrame:
-    """Keep each source occurrence, with its provenance outside the CSV columns."""
+    """Keep each source occurrence and serialize its Excel row when available."""
     rows = []
     source_rows = []
+    has_source_rows = 'excel_row' in relationships
     block_count = 1
     for _, source in relationships.sort_values(KEY, kind='stable').iterrows():
         disagreements = row_disagreements(source)
@@ -124,16 +125,19 @@ def export_rows(relationships: pd.DataFrame) -> pd.DataFrame:
             'original_text': text(source['Texto_Original_a1']),
             'original_triple': source['tripla_original'],
         }
+        if has_source_rows:
+            row['excel_row'] = int(source['excel_row'])
         for number, values in enumerate(disagreements, start=1):
             row.update({f'{column}_{number}': value for column, value in zip(BLOCK_COLUMNS, (*values, ''))})
         block_count = max(block_count, len(disagreements))
         rows.append(row)
-        if 'excel_row' in relationships:
+        if has_source_rows:
             source_rows.append(int(source['excel_row']))
-    columns = BASE_COLUMNS + [f'{column}_{number}'
+    base_columns = BASE_COLUMNS[:1] + ['excel_row'] + BASE_COLUMNS[1:] if has_source_rows else BASE_COLUMNS
+    columns = base_columns + [f'{column}_{number}'
         for number in range(1, block_count + 1) for column in BLOCK_COLUMNS]
     result = pd.DataFrame(rows, columns=columns).fillna('')
-    if 'excel_row' in relationships:
+    if has_source_rows:
         result.attrs['source_rows'] = source_rows
     return result
 

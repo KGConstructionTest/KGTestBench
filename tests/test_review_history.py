@@ -41,6 +41,18 @@ def fixture():
     return saved, current, reference, paired
 
 
+def current_fixture():
+    _, current, reference, paired = fixture()
+    current.insert(1, "excel_row", current.attrs.pop("source_rows"))
+    saved = current.copy()
+    saved["excel_row"] = saved["excel_row"].astype(str)
+    reference["csv_source"] = {
+        "columns": [column for column in saved if column != "decision_1"],
+        "rows": len(saved), "sha256": history.csv_source_fingerprint(saved),
+    }
+    return saved, current, reference, paired
+
+
 class ReviewHistoryTests(unittest.TestCase):
     def test_manual_decisions_and_order_changes_are_allowed(self):
         saved, current, reference, _ = fixture()
@@ -58,6 +70,64 @@ class ReviewHistoryTests(unittest.TestCase):
                 changed.loc[0, field] = "different source evidence"
                 with self.assertRaisesRegex(ValueError, "source fields changed"):
                     history.validate_preserved_csv(changed, current, reference)
+
+    def test_current_csv_uses_serialized_keys_and_allows_manual_decisions(self):
+        saved, current, reference, _ = current_fixture()
+        saved["decision_1"] = ["accept_a2", "human prose"]
+        saved = saved.iloc[::-1].reset_index(drop=True)
+        # The persisted column is authoritative even if inherited attrs are stale.
+        current.attrs["source_rows"] = [2, 3]
+        mapping = history.validate_preserved_csv(saved, current, reference)
+        self.assertEqual(mapping.excel_row.tolist(), [3, 2])
+        self.assertEqual(mapping.original_triple.tolist(), ["old b", "old a"])
+        current["excel_row"] = current["excel_row"].astype(str)
+        current.attrs.clear()
+        pd.testing.assert_frame_equal(
+            history.validate_preserved_csv(saved, current, reference), mapping)
+
+    def test_current_csv_checks_payloads_even_when_snapshot_fingerprint_matches(self):
+        saved, current, reference, _ = current_fixture()
+        for field in ["original_text", "a1_decision_1", "a2_decision_1"]:
+            with self.subTest(field=field):
+                stale = saved.copy()
+                stale.loc[0, field] = "stale source value"
+                snapshot = copy.deepcopy(reference)
+                snapshot["csv_source"]["sha256"] = history.csv_source_fingerprint(stale)
+                with self.assertRaisesRegex(ValueError, "source payloads differ"):
+                    history.validate_preserved_csv(stale, current, snapshot)
+                changed_export = current.copy()
+                changed_export.loc[0, field] = "new workbook value"
+                with self.assertRaisesRegex(ValueError, "source payloads differ"):
+                    history.validate_preserved_csv(saved, changed_export, reference)
+
+    def test_current_csv_row_strings_do_not_relax_reference_or_workbook_keys(self):
+        saved, current, reference, paired = current_fixture()
+        for value in ["3.0", "03", "", True, 3.5]:
+            with self.subTest(value=value):
+                changed = saved.copy()
+                changed["excel_row"] = changed["excel_row"].astype(object)
+                changed.loc[0, "excel_row"] = value
+                snapshot = copy.deepcopy(reference)
+                snapshot["csv_source"]["sha256"] = history.csv_source_fingerprint(changed)
+                with self.assertRaisesRegex(ValueError, "Invalid Excel row"):
+                    history.validate_preserved_csv(changed, current, snapshot)
+        duplicate = saved.copy()
+        duplicate.loc[1, "excel_row"] = "3"
+        snapshot = copy.deepcopy(reference)
+        snapshot["csv_source"]["sha256"] = history.csv_source_fingerprint(duplicate)
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            history.validate_preserved_csv(duplicate, current, snapshot)
+        changed = current.copy()
+        changed.loc[0, "original_triple"] = "old b"
+        with self.assertRaisesRegex(ValueError, "evidence differs from reference"):
+            history.validate_preserved_csv(saved, changed, reference)
+        changed_reference = copy.deepcopy(reference)
+        changed_reference["items"][0]["excel_row"] = "2"
+        with self.assertRaisesRegex(ValueError, "Invalid Excel row"):
+            history.validate_review_items(paired, changed_reference)
+        paired["excel_row"] = paired["excel_row"].astype(str)
+        with self.assertRaisesRegex(ValueError, "Invalid Excel row"):
+            history.validate_review_items(paired, reference)
 
     def test_case_type_changes_missing_cases_and_bad_provenance_are_rejected(self):
         saved, current, reference, _ = fixture()

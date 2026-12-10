@@ -9,6 +9,7 @@
     "fingerprint_algorithm": "sha256-canonical-json-source-columns-v1",
     "columns": [
       "identifier",
+      "excel_row",
       "original_text",
       "original_triple",
       "disagreement_type_1",
@@ -22,7 +23,7 @@
       "a2_decision_3"
     ],
     "rows": 215,
-    "sha256": "bb46cb4160d5dd59f7229bf448a37f59ad05922396e497813207b6cc2b8b4b7c"
+    "sha256": "93990584fafc22b2496ce16c1be3d13a8ca47cb64ca52557cf1ae3df69871bc4"
   },
   "items": [
     {

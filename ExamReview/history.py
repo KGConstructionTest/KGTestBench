@@ -1,8 +1,9 @@
-"""Validate corrected review items against a preserved historical CSV.
+"""Validate corrected review items against a preserved or current CSV.
 
 Assessment identity is (identifier, Excel row), not the corrected triple text:
 different original items can legitimately become the same corrected triple.
-The CSV retains its original evidence and editable decision_N fields.
+Legacy CSVs retain historical evidence; current CSVs must match the workbook
+export. Both formats retain editable decision_N fields.
 """
 
 from __future__ import annotations
@@ -30,6 +31,13 @@ def _row_number(value) -> int:
     if isinstance(value, bool) or not isinstance(value, Integral) or value < 2:
         raise ValueError(f"Invalid Excel row: {value!r}")
     return int(value)
+
+
+def _csv_row_number(value) -> int:
+    """Accept canonical digit strings from CSV without relaxing workbook keys."""
+    if isinstance(value, str) and re.fullmatch(r"[1-9][0-9]*", value):
+        value = int(value)
+    return _row_number(value)
 
 
 def _source_columns(frame: pd.DataFrame) -> list[str]:
@@ -155,11 +163,11 @@ def _signatures(frame: pd.DataFrame) -> list[tuple[str, ...]]:
 
 def validate_preserved_csv(case_table: pd.DataFrame, current_export: pd.DataFrame,
                            reference: dict) -> pd.DataFrame:
-    """Validate historical evidence and unchanged case types by stable item ID.
+    """Validate source evidence and unchanged case types by stable item ID.
 
-    Current entity IDs, predicate spelling and suggestion payloads can differ;
-    historical source values must retain their recorded fingerprint. Manual
-    decision_N edits are allowed. Returned rows follow current_export order.
+    Legacy source values retain their fingerprint. A CSV with excel_row also
+    matches every current export source field, allowing only manual decision_N
+    edits. Returned rows follow current_export order.
     """
     stable, legacy = _indexes(reference)
     source = reference["csv_source"]
@@ -169,23 +177,38 @@ def validate_preserved_csv(case_table: pd.DataFrame, current_export: pd.DataFram
         raise ValueError("Preserved CSV source fields changed (decision_N edits are allowed)")
     if not {"identifier", "original_triple"} <= set(current_export):
         raise ValueError("Current export requires identifier and original_triple")
-    source_rows = current_export.attrs.get("source_rows")
+    serialized_rows = "excel_row" in current_export
+    source_rows = (current_export["excel_row"].tolist() if serialized_rows
+                   else current_export.attrs.get("source_rows"))
     if not isinstance(source_rows, (list, tuple)) or len(source_rows) != len(current_export):
         raise ValueError("Current export requires aligned source_rows provenance")
-    saved, saved_positions = {}, {}
+    current_csv = "excel_row" in case_table
+    if current_csv and _source_columns(current_export) != source["columns"]:
+        raise ValueError("Current CSV source columns differ from export")
+    saved, saved_positions, saved_payloads = {}, {}, {}
     for position, ((_, row), signature) in enumerate(zip(case_table.iterrows(), _signatures(case_table)), 2):
-        old_key = _text(row["identifier"]), _text(row["original_triple"])
-        if old_key not in legacy:
-            raise ValueError(f"Unknown historical CSV item: {old_key}")
-        item = legacy[old_key]
-        key = item["identifier"], item["excel_row"]
+        if current_csv:
+            key = _text(row["identifier"]), _csv_row_number(row["excel_row"])
+            if key not in stable:
+                raise ValueError(f"Unknown current CSV item: {key}")
+            item = stable[key]
+            if _text(row["original_triple"]) != item["current_triple"]:
+                raise ValueError(f"Current CSV evidence differs from reference: {key}")
+            saved_payloads[key] = tuple(_text(row[column]) for column in source["columns"])
+        else:
+            old_key = _text(row["identifier"]), _text(row["original_triple"])
+            if old_key not in legacy:
+                raise ValueError(f"Unknown historical CSV item: {old_key}")
+            item = legacy[old_key]
+            key = item["identifier"], item["excel_row"]
         if key in saved or not signature or item["item_type"] != "relationship":
-            raise ValueError(f"Duplicate or invalid historical CSV case: {key}")
+            raise ValueError(f"Duplicate or invalid CSV case: {key}")
         saved[key], saved_positions[key] = signature, position
-    current, mapping = {}, []
+    current, current_payloads, mapping = {}, {}, []
     for (_, row), excel_row, signature in zip(current_export.iterrows(), source_rows,
                                              _signatures(current_export)):
-        key = _text(row["identifier"]), _row_number(excel_row)
+        key = _text(row["identifier"]), (_csv_row_number(excel_row) if serialized_rows
+                                        else _row_number(excel_row))
         if key in current or key not in stable:
             raise ValueError(f"Duplicate or unknown current export item: {key}")
         item = stable[key]
@@ -193,6 +216,8 @@ def validate_preserved_csv(case_table: pd.DataFrame, current_export: pd.DataFram
                 or item["item_type"] != "relationship" or not signature):
             raise ValueError(f"Current export evidence differs from reference: {key}")
         current[key] = signature
+        if current_csv:
+            current_payloads[key] = tuple(_text(row[column]) for column in source["columns"])
         mapping.append({"identifier": key[0], "excel_row": key[1],
                         "original_triple": item["original_triple"],
                         "current_triple": item["current_triple"], "item_type": item["item_type"],
@@ -202,6 +227,8 @@ def validate_preserved_csv(case_table: pd.DataFrame, current_export: pd.DataFram
     # This covers every reference item, including items with no CSV case.
     if any(current.get(key, ()) != saved.get(key, ()) for key in stable):
         raise ValueError("Ordered disagreement types changed for a review item")
+    if current_csv and current_payloads != saved_payloads:
+        raise ValueError("Current CSV source payloads differ from export (decision_N edits are allowed)")
     return pd.DataFrame(mapping, index=current_export.index,
                         columns=["identifier", "excel_row", "original_triple", "current_triple",
                                  "item_type", "historical_csv_row"])
