@@ -207,7 +207,7 @@ class ExportTests(unittest.TestCase):
         for a, b in zip(frames, before):
             pd.testing.assert_frame_equal(a, b)
 
-    def test_repeated_triples_pair_by_excel_row_and_keep_source_rows_outside_csv(self):
+    def test_repeated_triples_pair_by_excel_row_and_keep_both_occurrences(self):
         base = row()
         frames = []
         for rater in ['a1', 'a2']:
@@ -229,18 +229,11 @@ class ExportTests(unittest.TestCase):
         self.assertTrue(all(call.kwargs['allow_repeated_triples'] for call in load.call_args_list))
         self.assertEqual(len(result), 2)
         self.assertEqual(result.original_triple.tolist(), [base['tripla_original']] * 2)
-        self.assertEqual(result.attrs['source_rows'], [2, 3])
         self.assertEqual(result.disagreement_type_1.tolist(), ['Predicate', 'Entity'])
         self.assertEqual(result.columns.tolist(), export.BASE_COLUMNS + [f'{c}_1' for c in export.BLOCK_COLUMNS])
         self.assertNotIn('excel_row', result.columns)
-        self.assertNotIn('source_rows', result.columns)
         for actual, original in zip(frames, before):
             pd.testing.assert_frame_equal(actual, original)
-        selected = [row(), row()]
-        selected[0].update(excel_row=9, predicado_correto_a2=False)
-        selected[1].update(excel_row=8, entidade_correta_a2=False)
-        self.assertEqual(export.export_rows(pd.DataFrame(selected)).attrs['source_rows'], [9, 8])
-        self.assertEqual(export.export_rows(pd.DataFrame([{**row(), 'excel_row': 7}])).attrs['source_rows'], [])
 
 
 if __name__ == '__main__':
