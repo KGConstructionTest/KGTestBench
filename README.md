@@ -33,6 +33,8 @@ The arrows show the workflow sequence. Human reviewers use the source text and R
 
 - [ExamBoard/](./ExamBoard/) resolves reviewer disagreements from the current [data/disagreements.csv](./data/disagreements.csv) and generates the final RDF. See [docs/ExamBoard.md](./docs/ExamBoard.md) for the workflow, model, prompts and outputs.
 
+- [GoldVerdict.py](./GoldVerdict.py) generates final SPARQL questions and reference answers from the ExamBoard RDF and saves [data/gold_verdict.csv](./data/gold_verdict.csv). See [docs/GoldVerdict.md](./docs/GoldVerdict.md) for inputs, query types and the CSV schema.
+
 ## Requirements
 
 - Python 3.10 or newer
