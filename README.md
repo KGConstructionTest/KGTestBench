@@ -31,6 +31,8 @@ The arrows show the workflow sequence. Human reviewers use the source text and R
 
 - `ExamReview/` compares the two assessors' judgments and final graphs, and exports [data/disagreements.csv](./data/disagreements.csv). See [docs/ExamReview.md](./docs/ExamReview.md) for the notebooks, interpretation and usage.
 
+- [ExamBoard/](./ExamBoard/) resolves reviewer disagreements from the current [data/disagreements.csv](./data/disagreements.csv) and generates the final RDF. See [docs/ExamBoard.md](./docs/ExamBoard.md) for the workflow, model, prompts and outputs.
+
 ## Requirements
 
 - Python 3.10 or newer
