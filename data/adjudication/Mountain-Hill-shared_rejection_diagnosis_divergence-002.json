@@ -1,0 +1,17 @@
+{
+  "case_id": "Mountain-Hill-shared_rejection_diagnosis_divergence-002",
+  "identifier": "Mountain-Hill",
+  "source_case_id": "csv-0117",
+  "disagreement_type": "shared_rejection_diagnosis_divergence",
+  "status": "adjudicated",
+  "case_disagreement_types": [
+    "shared_rejection_diagnosis_divergence"
+  ],
+  "decision": "accept_a2",
+  "approve_correction": false,
+  "approved_ratings": null,
+  "approved_triples": [
+    "wd:Q8502 kg:be wd:Q13196193 ."
+  ],
+  "rdf_outcome": "original_approved"
+}
