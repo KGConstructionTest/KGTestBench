@@ -8,16 +8,12 @@ The pipeline collects source metadata, prepares RDF graphs, and generates determ
 
 ```mermaid
 flowchart LR
-    source["ExamSource<br/>Collect Wikidata entities and Wikipedia text"]
-    prep["ExamPrep<br/>Extract relations and prepare RDF graphs"]
-    questions["ExamQuestions<br/>Generate SPARQL questions and reference answers"]
-    human["Human Review<br/>Raters a1 and a2 assess triples and propose RDF corrections"]
-    review["ExamReview<br/>Analyze agreement, compare final RDFs, and inspect adjudication cases"]
-
-    source -->|exam_sources.json| prep
-    prep -->|exam_prep.json| questions
-    questions -->|Generated evaluation material| human
-    human -->|a1-rdf.xlsx and a2-rdf.xlsx| review
+    A["ExamSource<br/>Collect texts"] --> B["ExamPrep<br/>Generate RDF"]
+    B --> C["ExamQuestions<br/>Generate questions"]
+    C --> D["Human review<br/>Evaluate and correct"]
+    D --> E["ExamReview<br/>Analyze disagreements"]
+    E --> F["ExamBoard<br/>Resolve disagreements and generate final RDF"]
+    F --> G["GoldVerdict<br/>Generate final questions and answers"]
 ```
 
 The arrows show the workflow sequence. Human reviewers use the source text and RDF graphs to record their assessments; ExamReview analyzes those workbooks. The separate export script generates a CSV of original triples and disagreement evidence for human review.
