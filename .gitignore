@@ -1,0 +1,17 @@
+# Cache e artefatos Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Arquivos locais de configuração
+.env
+
+.nltk_data/
+*.tex
