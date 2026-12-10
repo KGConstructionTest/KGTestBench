@@ -23,6 +23,8 @@ The arrows show the workflow sequence. Human reviewers use the source text and R
 - `ExamSource.py` orchestrates input loading, Wikidata resolution, and output merging. See [docs/ExamSource.md](./docs/ExamSource.md) for the script's behavior, configuration variables, input format, output schema, and examples.
 - `ExamPrep.py` extracts relations from the collected descriptions and saves grouped Turtle graphs in `data/exam_prep.json`, using snake_case for local `kg:` predicates. See [docs/ExamPrep.md](./docs/ExamPrep.md) for processing, output and usage.
 
+- `ExamQuestions.py` generates SPARQL questions and reference answers in `data/exam_questions.json` from the prepared graphs and source metadata. Run `python ExamQuestions.py` or `python -m ExamQuestions`. See [docs/ExamQuestions.md](./docs/ExamQuestions.md) for query semantics and output.
+
 ## Requirements
 
 - Python 3.10 or newer
