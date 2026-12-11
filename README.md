@@ -29,6 +29,8 @@ The arrows show the workflow sequence. Human reviewers use the source text and R
 
 - **Human review** records independent assessments and corrections in [a1-rdf.xlsx](./data/inter-rater-reliability/a1-rdf.xlsx) and [a2-rdf.xlsx](./data/inter-rater-reliability/a2-rdf.xlsx). See [docs/HumanReview.md](./docs/HumanReview.md) for the workbook fields and workflow.
 
+- `ExamReview/` compares the two assessors' judgments and final graphs, and exports [data/disagreements.csv](./data/disagreements.csv). See [docs/ExamReview.md](./docs/ExamReview.md) for the notebooks, interpretation and usage.
+
 ## Requirements
 
 - Python 3.10 or newer
@@ -52,11 +54,21 @@ Copy the configuration template:
 Copy-Item .env.example .env
 ```
 
+For the ExamReview notebooks and disagreement export, install the additional dependencies and run from the repository root:
+
+```powershell
+python -m pip install -r requirements-review.txt
+python -m notebook ExamReview/Agreements.ipynb
+python -m notebook ExamReview/Disagreements.ipynb
+```
+
+Notebook reruns preserve the saved `data/disagreements.csv`. The exporter protects existing files from overwrite by default.
+
 ## Tests
 
 Run the local test suite from the `KGTestBench` directory:
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-review.txt
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
