@@ -19,4 +19,4 @@ Each item is identified by `Identifier` and `tripla_original`. The sheet include
 
 Column G records label correctness. Entity, predicate and direction judgments are in H, J and L, with correction suggestions in I, K and M. Column N records semantic fidelity, O contains comments, and P contains the complete `rdf_final` graph for each group. Suggestions remain reviewer proposals.
 
-The completed workbooks feed ExamReview, which analyzes agreement and disagreement.
+The completed workbooks feed ExamReview, which analyzes agreement and disagreement. ExamBoard uses their final RDF graphs when resolving those disagreements.
