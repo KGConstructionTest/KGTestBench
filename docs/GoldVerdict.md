@@ -17,39 +17,55 @@ Custom paths:
 python GoldVerdict.py --input data/adjudication/rdf/exam_rdf.json --sources data/exam_sources.json --output data/gold_verdict.csv
 ```
 
+## Code organization
+
+[GoldVerdict.py](../GoldVerdict.py) is the command-line launcher. The package separates five responsibilities:
+
+- [generator.py](../GoldVerdict/generator.py): input validation, candidate questions and CSV rows.
+- [queries.py](../GoldVerdict/queries.py): SPARQL templates for the three query types.
+- [selection.py](../GoldVerdict/selection.py): source labels, candidate validation and graph resolution.
+- [storage.py](../GoldVerdict/storage.py): path validation and atomic CSV writing.
+- [cli.py](../GoldVerdict/cli.py): arguments and execution messages.
+
+The generation flow reads inputs, computes all rows, then writes the CSV. Small helpers handle each step; validation uses early returns or errors, without nested conditional blocks. `python GoldVerdict.py` and `python -m GoldVerdict` run the same entry point.
+
 ## Query generation
 
-GoldVerdict builds its own SPARQL templates; the earlier ExamQuestions stage is unchanged. Queries are computed from the final RDF and source candidate descriptions, not loaded from `exam_questions.json`. Every query is `SELECT DISTINCT ?answer`.
+GoldVerdict builds its own SPARQL templates; the earlier ExamQuestions stage is unchanged. The `candidates` list in `exam_sources.json` defines the central entities and their order. The central IRI comes from `wikidata_id`; the central label used in queries and question names comes exclusively from `wikidata_label`. Both fields are required, and a missing or blank label stops generation instead of taking a label from the RDF. When names repeat, `wikipedia_title` or the source Q-ID qualifies the question name. Each candidate produces one entity, one predicate and one identifier question: one candidate produces three questions, two produce six. No fixed number of candidates is assumed. Queries are not loaded from `exam_questions.json`. Every query is `SELECT DISTINCT ?answer`.
 
 | ID suffix | Type | Result |
 | --- | --- | --- |
-| `_01` | `entities` | Preferred neighbor labels, falling back to neighbor IRIs. |
-| `_02` | `predicates` | Local predicate names in snake_case, as RDF string literals. |
-| `_03` | `id` | The fixed target IRI when a direct relation is present. |
+| `_01` | `entities` | All available neighbor labels, falling back to unlabeled neighbor IRIs. |
+| `_02` | `predicates` | Unchanged local names of all direct predicates, as RDF string literals. |
+| `_03` | `id` | The source candidate's central Wikidata IRI when it occurs in the graph. |
 
 ### Subject and neighborhood
 
-The source candidate IRI takes precedence when it occurs as a subject or object in the RDF. Otherwise, an exact case-insensitive label match is accepted only when it identifies one resource. Partial regular-expression matching is not used, so `Seal` does not select `SeaLifeBase` and homonyms are not merged.
+Entity queries accept resources matching the source candidate IRI **or** its exact case-insensitive `wikidata_label`. Both alternatives contribute even when the IRI is present; no uniqueness guard excludes repeated labels. The RDF supplies the resources searched and the answers, not the central IRI or label written into the query. Substring matching is not used, so `Seal` does not select `SeaLifeBase`. Different resources sharing the same label can contribute neighbors to the same answer list.
 
-Entity and predicate queries use incoming and outgoing resource links at one hop in the original graph, excluding self-links and `rdfs:label`/`rdfs:comment` edges. Entity queries prefer an English label, then a deterministic other label, retaining its RDF language/datatype. Unlabeled IRI neighbors use their IRI; unlabeled blank nodes are omitted because their parser-generated identifiers are unstable. These queries do not expand identities.
+Entity queries use incoming and outgoing links at one hop through any predicate. Only resource neighbors are returned; literal-valued attributes and self-links are excluded. Every available nonempty literal label is returned exactly as stored, retaining its language/datatype, without language preference or lexical ranking. A resource with labels in two languages can therefore produce two answer terms. Unlabeled IRI neighbors use their IRI; unlabeled blank nodes are omitted because their parser-generated identifiers are unstable. An annotation edge also contributes a neighbor if its object is a resource. These queries do not expand identities.
 
-Predicate queries return the local name after the final `/` or `#`, mechanically converting camelCase, acronyms and separators to snake_case. This changes the returned representation, not the stored RDF. Different namespaces can therefore yield the same name. No semantic equivalences are invented: `be` and `is_a`, or `has_part` and `part_of`, remain different answers.
+Predicate queries collect outgoing and incoming one-hop relations for resources matching the source candidate IRI **or** its exact case-insensitive label. Both alternatives are accepted without IRI precedence or a uniqueness guard; different resources sharing the same label can contribute predicates. Substring matching and identity expansion are not used. Predicates, self-links and neighbor types are not filtered: literal-valued properties, `rdfs:label`, `rdfs:comment` and `rdf:type` are included. The only name extraction takes the text after the final `/` or `#`, preserving its spelling and capitalization: `hasPart` and `has_part` remain distinct. Results are unique and sorted. Different namespaces can yield the same local name. The query returns no predicates when neither the candidate IRI nor its exact label is found.
 
-### Identifier queries and stable targets
+### Identifier queries from source candidates
 
-ID queries fix both canonical IRIs in `VALUES ?subject` and `VALUES ?answer`. They require one direct, non-annotation relation in either direction. They do not traverse multi-hop relation paths. A direct `rdf:type` relation between the canonical endpoints can count as a fact; `rdf:type` never establishes identity.
+Each ID query uses exactly `http://www.wikidata.org/entity/` plus the candidate's `wikidata_id` from `exam_sources.json`. It fixes that central IRI in `VALUES ?answer` and returns it only when it appears as a subject or object in the group's RDF. The question does not depend on a second central entity, a named neighbor, a description mention or a direct relation to another Q-ID. Existing CSV answers do not select the expected identifier.
 
-An endpoint may be represented by its canonical IRI or one explicit identity statement: `owl:sameAs`, HTTP/HTTPS `schema:sameAs`, HTTP/HTTPS `schema:identifier`, `dcterms:identifier`, or the local `kg:wikidata_id`. Identifier values must match the canonical IRI, or its exact Q-ID when the canonical IRI is a Wikidata entity. Arbitrary shared literals and chains of identity statements are not followed. Consumers must retain this explicit metadata to use it; removing literal-valued triples before execution makes literal identifiers unavailable.
-
-On regeneration, existing `_03` pairs are read from the output CSV itself and preserved. Their subjects must still match the source candidates, their targets must still be mentioned in the individual descriptions, and the fixed relation must still be recoverable from the gold. Invalid frozen questions stop generation before replacing the CSV. No auxiliary registry is created.
-
-For a new ID question, only directly linked named neighbors explicitly mentioned in that candidate's description are eligible. Selection uses the first mention, ignoring case and accents. A tie between different IRIs or the absence of an eligible target omits the new ID question with a diagnostic; alphabetical ordering is not a fallback. These checks establish structural and textual consistency, not the factual correctness of Wikidata assignments in the input RDF.
-
-Candidate order defines question IDs. Reordering candidates or intentionally changing targets starts a different benchmark; use the explicit reset option:
-
-```powershell
-python GoldVerdict.py --reset-id-targets
+```sparql
+SELECT DISTINCT ?answer WHERE {
+  VALUES ?answer { <http://www.wikidata.org/entity/Q3884> }
+  FILTER EXISTS {
+    { ?answer ?predicate ?object }
+    UNION
+    { ?subject ?predicate ?answer }
+  }
+}
+ORDER BY ?answer
 ```
+
+This measures central identifier coverage. An IRI used only as the object of `rdf:type` also counts; a matching label or a literal containing a Q-ID does not. No alias resolution or factual correctness check is performed. Consumers should execute the presence query on the full RDF: removing annotations and literal-valued triples can hide a central IRI that appears only in such triples.
+
+Candidate order defines question IDs. Changing source candidates changes the questions on the next generation. There is no frozen-target registry or reset option. A central Q-ID absent from the golden RDF stops generation before replacing the CSV.
 
 The current reference contains **10 graphs, 20 source candidates and 60 queries**, with nonempty results. Keep the same questions when comparing evaluations across RDF changes.
 
@@ -72,5 +88,5 @@ The CSV uses UTF-8 and standard quoting for multiline fields. Empty answers or i
 ## Tests
 
 ```powershell
-python -m unittest discover -s tests -p test_gold_verdict.py -v
+python -m unittest discover -s tests -p "test_gold_verdict*.py" -v
 ```

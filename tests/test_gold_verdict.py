@@ -19,7 +19,7 @@ RDF = RDF.replace("ex:a", "<http://www.wikidata.org/entity/Q9>")
 
 def sources_for(*identifiers, description="Neighbor appears in the original text."):
     return [{"identifier": identifier, "candidates": [
-        {"wikidata_id": "Q9", "description": description}
+        {"wikidata_id": "Q9", "wikidata_label": "São Paulo, city", "description": description}
     ]} for identifier in identifiers]
 
 
@@ -48,8 +48,8 @@ class GoldVerdictTests(unittest.TestCase):
             self.assertEqual(rows[0]["identifier"], "Example_01_01")
             self.assertEqual([row["question"] for row in rows], [
                 "Which entities are directly linked to São Paulo, city?",
-                "Which predicates directly link entities to São Paulo, city?",
-                "Is the entity São Paulo, city directly linked to Neighbor?",
+                "Which predicates occur in direct relations involving São Paulo, city?",
+                "Is the Wikidata identifier Q9 of São Paulo, city present in the graph?",
             ])
             self.assertEqual([row["sparql_type"] for row in rows],
                              ["entities", "predicates", "id"])
@@ -60,19 +60,22 @@ class GoldVerdictTests(unittest.TestCase):
                 self.assertEqual(result.type, "SELECT")
                 self.assertEqual(json.loads(row["result"]), sorted({answer[0].n3() for answer in result}))
             self.assertEqual(json.loads(rows[0]["result"]), ['"Neighbor"@en'])
-            self.assertEqual(json.loads(rows[1]["result"]), ['"link"'])
-            self.assertEqual(json.loads(rows[2]["result"]), ["<https://example.org/b>"])
+            self.assertEqual(json.loads(rows[1]["result"]), ['"label"', '"link"'])
+            self.assertEqual(json.loads(rows[2]["result"]), ["<http://www.wikidata.org/entity/Q9>"])
 
     def test_original_text_covers_both_candidates_in_source_order(self):
         rdf = RDF.replace("ex:b", "<http://www.wikidata.org/entity/Q2>")
         sources = sources_for("Example_Group", description='First source, "quoted".\n')
-        sources[0]["candidates"].append({"wikidata_id": "Q2", "description": "Second source."})
+        sources[0]["candidates"].append({"wikidata_id": "Q2", "wikidata_label": "Neighbor",
+                                          "description": "Second source."})
         sources[0]["description"] = "Stale combined description must not replace candidate text."
         before = json.dumps(sources)
         rows = generate_verdicts([{"identifier": "Example_Group", "rdf": rdf}], sources)
-        self.assertEqual(len(rows), 4)  # Neither description identifies a named ID target.
+        self.assertEqual(len(rows), 6)
         self.assertEqual({row["text"] for row in rows}, {'First source, "quoted".\n Second source.'})
-        self.assertEqual(rows[2]["identifier"], "Example_Group_02_01")
+        self.assertEqual(rows[3]["identifier"], "Example_Group_02_01")
+        self.assertEqual(json.loads(rows[2]["result"]), ["<http://www.wikidata.org/entity/Q9>"])
+        self.assertEqual(json.loads(rows[5]["result"]), ["<http://www.wikidata.org/entity/Q2>"])
         self.assertEqual(json.dumps(sources), before)
 
     def test_graphs_are_isolated_and_input_order_is_irrelevant(self):
@@ -83,14 +86,15 @@ class GoldVerdictTests(unittest.TestCase):
         self.assertEqual(json.loads(rows[0]["result"]), ['"Neighbor"@en'])
         self.assertEqual(json.loads(rows[3]["result"]), ['"Other"@en'])
 
-    def test_unlabeled_neighbor_returns_iri_without_arbitrary_id_target(self):
+    def test_unlabeled_neighbor_returns_iri_and_identifier_remains_central(self):
         rdf = RDF.replace('ex:b rdfs:label "Neighbor"@en .', '')
         rows = generate_verdicts([{"identifier": "A", "rdf": rdf}], sources_for("A"))
-        self.assertEqual([row["sparql_type"] for row in rows], ["entities", "predicates"])
+        self.assertEqual([row["sparql_type"] for row in rows], ["entities", "predicates", "id"])
         self.assertEqual(json.loads(rows[0]["result"]), ["<https://example.org/b>"])
+        self.assertEqual(json.loads(rows[2]["result"]), ["<http://www.wikidata.org/entity/Q9>"])
         self.assertTrue(all(row["rdf"] == rdf for row in rows))
 
-    def test_original_text_selects_target_but_answers_use_golden_graph(self):
+    def test_description_order_does_not_select_identifier_answers(self):
         rdf = RDF + '''
 <http://www.wikidata.org/entity/Q9> ex:link ex:c .
 ex:c rdfs:label "Zebra"@en .
@@ -99,9 +103,9 @@ ex:extra ex:link ex:b .
         records = [{"identifier": "A", "rdf": rdf}]
         rows = generate_verdicts(records, sources_for("A", description="Zebra before Neighbor."))
         self.assertEqual(len(rows), 3)  # Extra golden subject is not a source candidate.
-        self.assertEqual(json.loads(rows[2]["result"]), ["<https://example.org/c>"])
+        self.assertEqual(json.loads(rows[2]["result"]), ["<http://www.wikidata.org/entity/Q9>"])
         changed = generate_verdicts(records, sources_for("A", description="Neighbor before Zebra."))
-        self.assertEqual(json.loads(changed[2]["result"]), ["<https://example.org/b>"])
+        self.assertEqual(json.loads(changed[2]["result"]), ["<http://www.wikidata.org/entity/Q9>"])
         self.assertTrue(all(row["rdf"] == rdf for row in rows))
         with self.assertRaisesRegex(ValueError, "missing source record"):
             generate_verdicts(records, [])
@@ -115,6 +119,7 @@ ex:extra ex:link ex:b .
             metadata.write_text(json.dumps(sources_for("A")), encoding="utf-8")
             for records in ([], [{}], [{"identifier": "A", "rdf": "invalid"}],
                             [{"identifier": "A", "rdf": RDF.replace('; ex:link ex:b', '')}],
+                            [{"identifier": "A", "rdf": RDF.replace('<http://www.wikidata.org/entity/Q9>', 'ex:a')}],
                             [{"identifier": "A", "rdf": RDF}] * 2):
                 source.write_text(json.dumps(records), encoding="utf-8")
                 with self.assertRaises(ValueError):
