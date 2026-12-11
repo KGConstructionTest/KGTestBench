@@ -25,6 +25,10 @@ The arrows show the workflow sequence. Human reviewers use the source text and R
 
 - `ExamQuestions.py` generates SPARQL questions and reference answers in `data/exam_questions.json` from the prepared graphs and source metadata. Run `python ExamQuestions.py` or `python -m ExamQuestions`. See [docs/ExamQuestions.md](./docs/ExamQuestions.md) for query semantics and output.
 
+- Human review records the two assessors' judgments, proposed corrections and final RDF in [a1-rdf.xlsx](./data/inter-rater-reliability/a1-rdf.xlsx) and [a2-rdf.xlsx](./data/inter-rater-reliability/a2-rdf.xlsx). See [docs/HumanReview.md](./docs/HumanReview.md) for the manual review fields and procedure.
+
+- **Human review** records independent assessments and corrections in [a1-rdf.xlsx](./data/inter-rater-reliability/a1-rdf.xlsx) and [a2-rdf.xlsx](./data/inter-rater-reliability/a2-rdf.xlsx). See [docs/HumanReview.md](./docs/HumanReview.md) for the workbook fields and workflow.
+
 ## Requirements
 
 - Python 3.10 or newer
