@@ -9,6 +9,7 @@ if not __package__:
 
 from rdflib import BNode, Graph, Namespace
 from ExamBoard import adjudicate
+from ExamBoard.predicates import PREFIXES
 from ExamReview.rdf_comparison import load_final_graphs, validate_graph_keys
 from ExamPrep.predicates import normalize_kg_predicates
 
@@ -17,10 +18,6 @@ DISAGREEMENTS = ROOT / "data/disagreements.csv"
 RESULTS_DIR = ROOT / "data/adjudication"
 LLM_RESULTS = None  # Set a Path to override data/adjudication/adjudications.json.
 WORKBOOKS = {side: ROOT / f"data/inter-rater-reliability/{side}-rdf.xlsx" for side in ("a1", "a2")}
-PREFIXES = """@prefix wd: <http://www.wikidata.org/entity/> .
-@prefix kg: <https://example.org/wikidata-description/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-"""
 
 
 def find_results():
@@ -32,12 +29,12 @@ def find_results():
     return path
 
 
-def load_export(path, _workbooks=None):
+def load_export(path, workbooks=None):
     """Load the configured disagreements input without changing global state."""
     previous_input = adjudicate.INPUT_FILE
     adjudicate.INPUT_FILE = Path(path)
     try:
-        return adjudicate.read_input()
+        return adjudicate.read_input(workbooks)
     finally:
         adjudicate.INPUT_FILE = previous_input
 

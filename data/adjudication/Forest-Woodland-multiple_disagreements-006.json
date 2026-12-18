@@ -10,7 +10,12 @@
   ],
   "decision": "accept_a1",
   "approve_correction": false,
-  "approved_ratings": null,
+  "approved_ratings": {
+    "entidade_correta": false,
+    "predicado_correto": true,
+    "direcao_relacao_correta": true,
+    "fidelidade_semantica": true
+  },
   "approved_triples": [],
   "rdf_outcome": "original_rejected"
 }

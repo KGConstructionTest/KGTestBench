@@ -14,7 +14,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -30,7 +35,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -45,7 +55,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -60,7 +75,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -75,7 +95,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -90,7 +115,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -105,7 +135,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -120,7 +155,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -135,7 +175,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -150,7 +195,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -165,7 +215,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -180,7 +235,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -195,7 +255,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -211,7 +276,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -227,7 +297,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -242,7 +317,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -257,7 +337,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -273,7 +358,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -288,7 +378,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -303,7 +398,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -318,7 +418,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -333,7 +438,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -348,7 +458,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -363,7 +478,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -379,7 +499,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -394,7 +519,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -409,7 +539,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -425,7 +560,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -441,7 +581,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -456,7 +601,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -472,7 +622,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -488,7 +643,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -504,7 +664,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -519,7 +684,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -534,7 +704,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -549,7 +724,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -565,7 +745,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -580,7 +765,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -595,7 +785,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -610,7 +805,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -626,7 +826,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -641,7 +846,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -657,7 +867,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q3947 kg:outfit wd:Q173725 ."
       ],
@@ -674,7 +889,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -689,7 +909,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -704,7 +929,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -719,7 +949,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -734,7 +969,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -749,7 +989,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -764,7 +1009,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -780,7 +1030,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -795,7 +1050,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -811,7 +1071,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -826,7 +1091,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q3947 kg:range_to wd:Q811979 ."
       ],
@@ -843,7 +1113,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -859,7 +1134,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q41176 kg:adapt_in wd:Q14859560 ."
       ],
@@ -876,7 +1156,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -891,7 +1176,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -906,7 +1196,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -922,7 +1217,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -937,7 +1237,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -952,7 +1257,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -967,11 +1277,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q41176 kg:land wd:Q1575388 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "House-Building-unilateral_unresolved_entities-008",
@@ -984,11 +1297,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q41176 kg:land wd:Q2574811 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "House-Building-multiple_disagreements-007",
@@ -1002,7 +1318,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1017,7 +1338,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1032,7 +1358,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1047,7 +1378,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1062,7 +1398,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1077,11 +1418,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q12719646 kg:be wd:Q11573 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Lake-Pond-unilateral_unresolved_entities-002",
@@ -1094,7 +1438,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1109,7 +1458,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1124,7 +1478,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1139,7 +1498,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1154,11 +1518,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q12719646 kg:be wd:Q42817 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Lake-Pond-multiple_disagreements-001",
@@ -1172,7 +1539,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1188,7 +1560,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1204,7 +1581,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1220,7 +1602,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1235,7 +1622,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1251,7 +1643,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1267,7 +1664,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1282,7 +1684,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1297,7 +1704,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1312,7 +1724,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1328,7 +1745,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q12719646 kg:pool wd:Q12581627 ."
       ],
@@ -1345,7 +1767,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1360,11 +1787,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q23397 kg:be wd:Q12581627 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Lake-Pond-shared_rejection_diagnosis_divergence-005",
@@ -1377,7 +1807,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1393,7 +1828,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1409,7 +1849,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1424,7 +1869,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1439,7 +1889,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1454,7 +1909,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1469,7 +1929,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1484,7 +1949,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1500,7 +1970,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1515,7 +1990,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1530,7 +2010,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1546,7 +2031,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1561,7 +2051,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1577,7 +2072,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q1231263 kg:be_of wd:Q2828331 ."
       ],
@@ -1595,7 +2095,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q1231263 kg:be_to wd:Q159469 ."
       ],
@@ -1612,7 +2117,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1628,7 +2138,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q613883 kg:bridge wd:Q175081 ."
       ],
@@ -1645,7 +2160,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1661,7 +2181,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1677,7 +2202,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q613883 kg:bridge_between wd:Q811701 ."
       ],
@@ -1694,7 +2224,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1709,7 +2244,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1724,7 +2264,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1740,7 +2285,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1755,7 +2305,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1771,7 +2326,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q613883 kg:produce_by wd:Q6881511 ."
       ],
@@ -1789,7 +2349,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1804,7 +2369,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1819,7 +2389,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q8502 kg:be wd:Q13196193 ."
       ],
@@ -1836,7 +2411,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1851,7 +2431,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1866,7 +2451,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1881,7 +2471,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1896,7 +2491,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1911,7 +2511,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1926,7 +2531,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1941,7 +2551,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q271218 kg:constrict wd:Q2102 ."
       ],
@@ -1958,7 +2573,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -1973,11 +2593,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q271218 kg:constrict_in wd:Q184018 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Python-shared_rejection_diagnosis_divergence-002",
@@ -1990,7 +2613,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2005,7 +2633,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2020,7 +2653,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2035,7 +2673,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2050,7 +2693,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2065,7 +2713,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2080,7 +2733,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2095,7 +2753,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2110,7 +2773,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2126,7 +2794,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q271218 kg:propose_for wd:Q3437312 ."
       ],
@@ -2143,7 +2816,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2159,7 +2837,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2174,7 +2857,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2189,7 +2877,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2204,7 +2897,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2219,7 +2917,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2234,7 +2937,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2249,7 +2957,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2264,7 +2977,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2280,7 +2998,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2296,7 +3019,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q28865 kg:emphasize wd:Q322202 ."
       ],
@@ -2313,7 +3041,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2328,7 +3061,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2344,7 +3082,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2359,7 +3102,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2375,7 +3123,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2390,7 +3143,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2405,7 +3163,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2420,11 +3183,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q4022 kg:inside wd:Q15324 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "River-Stream-multiple_disagreements-001",
@@ -2438,7 +3204,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2453,7 +3224,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2468,7 +3244,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2483,7 +3264,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2499,11 +3285,14 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q4022 kg:run wd:Q12142910 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "River-Stream-unilateral_unresolved_entities-005",
@@ -2516,7 +3305,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2531,7 +3325,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2546,7 +3345,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2561,7 +3365,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2576,11 +3385,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q47521 kg:be wd:Q15324 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "River-Stream-unilateral_unresolved_entities-009",
@@ -2593,11 +3405,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q47521 kg:be wd:Q1704572 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "River-Stream-unilateral_unresolved_entities-010",
@@ -2610,7 +3425,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2625,7 +3445,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2640,7 +3465,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2655,7 +3485,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2670,7 +3505,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2685,7 +3525,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2700,7 +3545,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2715,7 +3565,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2731,7 +3586,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q134388 kg:describe wd:Q1002697 ."
       ],
@@ -2748,7 +3608,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2763,7 +3628,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2778,7 +3648,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2793,7 +3668,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2809,7 +3689,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q134388 kg:describe wd:Q24238946 ."
       ],
@@ -2826,7 +3711,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2841,7 +3731,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2856,7 +3751,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2872,7 +3772,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2888,7 +3793,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2903,7 +3813,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2919,7 +3834,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2935,7 +3855,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2951,7 +3876,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2967,7 +3897,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -2982,11 +3917,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q193 kg:be wd:Q202785 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Saturn-multiple_disagreements-009",
@@ -3000,7 +3938,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3016,7 +3959,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3032,7 +3980,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3047,7 +4000,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3062,7 +4020,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3077,7 +4040,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3092,11 +4060,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q218091 kg:be wd:Q134556 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Seal-shared_rejection_diagnosis_divergence-001",
@@ -3109,7 +4080,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3124,7 +4100,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3140,7 +4121,12 @@
       ],
       "decision": "accept_a1",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": true,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": true
+      },
       "approved_triples": [
         "wd:Q218091 kg:be wd:Q183945 ."
       ],
@@ -3157,7 +4143,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3172,11 +4163,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q218091 kg:be wd:Q2596417 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Seal-unilateral_unresolved_entities-005",
@@ -3189,11 +4183,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q218091 kg:be wd:Q40292 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Seal-shared_rejection_diagnosis_divergence-002",
@@ -3206,7 +4203,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3221,7 +4223,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3236,7 +4243,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3251,7 +4263,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3266,7 +4283,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3281,7 +4303,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3297,7 +4324,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": false,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3312,11 +4344,14 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
-      "approved_triples": [
-        "wd:Q7439813 kg:provide wd:Q152 ."
-      ],
-      "rdf_outcome": "original_approved"
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
+      "approved_triples": [],
+      "rdf_outcome": "original_rejected"
     },
     {
       "case_id": "Seal-shared_rejection_diagnosis_divergence-007",
@@ -3329,7 +4364,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     },
@@ -3344,7 +4384,12 @@
       ],
       "decision": "accept_a2",
       "approve_correction": false,
-      "approved_ratings": null,
+      "approved_ratings": {
+        "entidade_correta": true,
+        "predicado_correto": false,
+        "direcao_relacao_correta": true,
+        "fidelidade_semantica": false
+      },
       "approved_triples": [],
       "rdf_outcome": "original_rejected"
     }

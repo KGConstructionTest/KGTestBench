@@ -9,9 +9,12 @@
   ],
   "decision": "accept_a2",
   "approve_correction": false,
-  "approved_ratings": null,
-  "approved_triples": [
-    "wd:Q41176 kg:land wd:Q1575388 ."
-  ],
-  "rdf_outcome": "original_approved"
+  "approved_ratings": {
+    "entidade_correta": true,
+    "predicado_correto": false,
+    "direcao_relacao_correta": true,
+    "fidelidade_semantica": false
+  },
+  "approved_triples": [],
+  "rdf_outcome": "original_rejected"
 }
