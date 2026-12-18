@@ -23,6 +23,15 @@ def case():
             "adjudication": {"status": "pending"}}
 
 
+def with_all_true_review_ratings(payload, *_args, **_kwargs):
+    """Supply explicit synthetic full-review evidence for CSV parsing tests."""
+    result = copy.deepcopy(payload)
+    for item in result["cases"]:
+        for evidence in item["evidence"].values():
+            evidence["ratings"] = dict.fromkeys(board.CRITERIA, True)
+    return result
+
+
 def answer(side="a1", types=None):
     return {"selected": side, "rationale": "The source supports this assessment.",
             "evidence_quotes": ["bordered by Uccle"], "limitations": "No external lookup.", "approve_correction": False,
@@ -49,7 +58,8 @@ class BoardTests(unittest.TestCase):
             path = Path(directory) / 'disagreements.csv'
             path.write_text(stream.getvalue(), encoding='utf-8-sig', newline='')
             original_bytes = path.read_bytes()
-            with patch.object(board, 'INPUT_FILE', path):
+            with (patch.object(board, 'INPUT_FILE', path),
+                  patch.object(board, 'attach_review_context', side_effect=with_all_true_review_ratings)):
                 payload, digest = board.read_input()
             item = payload['cases'][0]
             packet = board.build_packet(item, board.prompt_type(item))
@@ -113,7 +123,8 @@ class BoardTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "disagreements.csv"
             path.write_text(content, encoding="utf-8-sig")
-            with patch.object(board, "INPUT_FILE", path):
+            with (patch.object(board, "INPUT_FILE", path),
+                  patch.object(board, "attach_review_context", side_effect=with_all_true_review_ratings)):
                 payload, digest = board.read_input()
         self.assertEqual(payload["schema_version"], 2)
         self.assertEqual(len(payload["cases"]), 1)
@@ -141,16 +152,19 @@ class BoardTests(unittest.TestCase):
                 self.assertFalse((board.OUTPUT_DIR / "Seal-unilateral_approvals-001.json").exists())
                 self.assertTrue((board.OUTPUT_DIR / "Amazon-unilateral_approvals-001.json").exists())
 
-    def test_csv_case_only_approves_original_when_selected_decisions_are_true(self):
+    def test_csv_case_requires_full_ratings_and_selected_decisions_true(self):
         content = ("identifier,original_text,original_triple,disagreement_type_1,a1_decision_1,"
                    "a2_decision_1,decision_1\n"
                    "Amazon,Source text,wd:Q1 kg:p wd:Q2,Predicate,TRUE,FALSE,\n")
         with TemporaryDirectory() as directory:
             path = Path(directory) / "disagreements.csv"
             path.write_text(content, encoding="utf-8-sig")
-            with patch.object(board, "INPUT_FILE", path):
+            with (patch.object(board, "INPUT_FILE", path),
+                  patch.object(board, "attach_review_context", side_effect=with_all_true_review_ratings)):
                 case = board.read_input()[0]["cases"][0]
-        self.assertEqual(board.selected_values(case, "a1")["approved_triples"], ["wd:Q1 kg:p wd:Q2 ."])
+        approved = board.selected_values(case, "a1")
+        self.assertEqual(approved["approved_triples"], ["wd:Q1 kg:p wd:Q2 ."])
+        self.assertEqual(approved["approved_ratings"], dict.fromkeys(board.CRITERIA, True))
         self.assertEqual(board.selected_values(case, "a2")["approved_triples"], [])
 
     def test_readable_ids_are_unique_and_stable(self):

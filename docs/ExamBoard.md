@@ -19,10 +19,10 @@ docker compose -f ExamBoard/docker/compose.yaml -f ExamBoard/docker/compose.gpu.
 
 ## How it works
 
-1. Reads pending cases from [disagreements.csv](../data/disagreements.csv) and normalizes each CSV row into one adjudication case. The older JSON export remains supported for compatibility.
-2. Sends each case's source text and human alternatives to the model.
+1. Reads pending cases from [disagreements.csv](../data/disagreements.csv) and checks their source fields and order against the current a1/a2 workbooks. Each repeated triple keeps the judgments from its own worksheet row. The older JSON export remains supported for compatibility.
+2. Loads the four original judgments, suggestions and comments from both workbooks, then sends that complete context with the CSV disagreement evidence to the model.
 3. Selects **a1 or a2**, with explanations and literal source quotes. Multiple disagreement types receive one combined decision.
-4. Reads the JSON and saves the response and decision directly. A proposed replacement triple requires explicit model approval.
+4. Approves an original triple only when all four judgments of the selected reviewer are `True`. A `TRUE` in one CSV disagreement block does not approve the whole triple; missing judgments do not count as approval. A proposed replacement triple requires explicit model approval.
 5. Builds the final RDF from shared human triples plus approved alternatives, removing rejected triples. Exclusions take priority.
 
 Local `kg:` predicate names are normalized to snake_case when reading the current ExamReview CSV and stored adjudication results; external vocabulary IRIs retain their original spelling.

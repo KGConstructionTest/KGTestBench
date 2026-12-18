@@ -15,11 +15,13 @@ else:
     import llm_api
 
 from ExamPrep.predicates import normalize_kg_predicates
-from ExamBoard.predicates import normalize_case_predicates, normalize_rdf_text
+from ExamBoard.predicates import PREFIXES, normalize_case_predicates, normalize_rdf_text
+from ExamBoard.review_context import attach_review_context
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_FILE = ROOT / "data/disagreements.csv"
 OUTPUT_DIR = ROOT / "data/adjudication"
+WORKBOOKS = {side: ROOT / f"data/inter-rater-reliability/{side}-rdf.xlsx" for side in ("a1", "a2")}
 PROMPTS_DIR = Path(__file__).with_name("prompts")
 TYPES = (
     "unilateral_approvals",
@@ -36,11 +38,6 @@ CSV_TYPE_MAP = {
     "Direction": "shared_rejection_diagnosis_divergence",
     "Semantic fidelity": "shared_rejection_diagnosis_divergence",
 }
-PREFIXES = """@prefix wd: <http://www.wikidata.org/entity/> .
-@prefix kg: <https://example.org/wikidata-description/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-"""
 PERSISTED_RESULT_FIELDS = (
     "case_id", "identifier", "source_case_id", "disagreement_type", "status",
     "case_disagreement_types", "decision", "approve_correction",
@@ -48,10 +45,12 @@ PERSISTED_RESULT_FIELDS = (
 )
 
 
-def read_input():
+def read_input(workbooks=None):
     content = INPUT_FILE.read_bytes()
     if INPUT_FILE.suffix.lower() == ".csv":
-        return csv_payload(content), hashlib.sha256(content).hexdigest()
+        paths = WORKBOOKS if workbooks is None else workbooks
+        payload = attach_review_context(csv_payload(content), content, paths)
+        return payload, hashlib.sha256(content).hexdigest()
     payload = json.loads(content.decode("utf-8-sig"))
     if payload.get("schema_version") != 2 or not isinstance(payload.get("cases"), list):
         raise ValueError("Expected an ExamReview schema_version 2 export with cases")
@@ -83,7 +82,6 @@ def csv_decisions(row):
                 "type": kind,
                 "a1": (row.get(f"a1_decision_{number}") or "").strip(),
                 "a2": (row.get(f"a2_decision_{number}") or "").strip(),
-                "decision": (row.get(f"decision_{number}") or "").strip(),
             })
         number += 1
     return decisions
@@ -204,7 +202,8 @@ def case_alternatives(case):
     case = normalize_case_predicates(case)
     if case["case_type"] == "csv_annotation":
         return {side: {"original_triple": case["original_triple"],
-                       "decisions": case["evidence"][side]["csv_decisions"]}
+                       "decisions": case["evidence"][side]["csv_decisions"],
+                       **annotation_alternative(case["evidence"][side])}
                 for side in ("a1", "a2")}
     if case["case_type"] == "rdf_relation_group":
         return {side: [{key: item[key] for key in ("turtle", "readable") if key in item}
@@ -238,13 +237,23 @@ def selection_result(ratings, triples, outcome, alternative, marker=None):
     }
 
 
-def csv_selection(case, side):
-    decisions = [item["decision"].upper() for item in case["evidence"][side]["csv_decisions"]]
-    approved = bool(decisions) and all(value == "TRUE" for value in decisions)
+def original_selection(case, side, ratings, approved, marker=None):
+    """Materialize the original only after the complete approval rule passes."""
     triple = case["original_triple"].rstrip().rstrip(".") + " ."
-    triples = [triple] if approved else []
-    outcome = "original_approved" if approved else "original_rejected"
-    return selection_result(None, triples, outcome, case["evidence"][side])
+    return selection_result(ratings, [triple] if approved else [],
+                            "original_approved" if approved else "original_rejected",
+                            case["evidence"][side], marker)
+
+
+def csv_selection(case, side):
+    evidence = case["evidence"][side]
+    ratings = evidence.get("ratings")
+    if not isinstance(ratings, dict) or any(key not in ratings for key in CRITERIA):
+        raise ValueError("CSV adjudication requires all four original human-review ratings")
+    decisions = [item["decision"].upper() for item in evidence["csv_decisions"]]
+    approved = (all(ratings[key] is True for key in CRITERIA)
+                and bool(decisions) and all(value == "TRUE" for value in decisions))
+    return original_selection(case, side, ratings, approved)
 
 
 def rdf_group_selection(case, side, approve_correction):
@@ -256,15 +265,12 @@ def rdf_group_selection(case, side, approve_correction):
 
 def annotation_selection(case, side, approve_correction):
     ratings = {key: case["evidence"][side]["ratings"].get(key) for key in CRITERIA}
-    approved = all(value is True for value in ratings.values())
-    triple = case["original_triple"].rstrip().rstrip(".") + " ."
-    triples = [triple] if approved else []
-    outcome = "original_approved" if approved else "original_rejected"
-    if approve_correction:
-        triples = approved_correction(case, side, ratings)
-        outcome = "correction_approved"
     marker = case.get("explicit_unresolved_marker", {}).get(side)
-    return selection_result(ratings, triples, outcome, case["evidence"][side], marker)
+    if not approve_correction:
+        return original_selection(case, side, ratings,
+                                  all(value is True for value in ratings.values()), marker)
+    return selection_result(ratings, approved_correction(case, side, ratings),
+                            "correction_approved", case["evidence"][side], marker)
 
 
 def selected_values(case, side, approve_correction=False):

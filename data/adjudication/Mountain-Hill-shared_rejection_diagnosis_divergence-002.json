@@ -9,7 +9,12 @@
   ],
   "decision": "accept_a2",
   "approve_correction": false,
-  "approved_ratings": null,
+  "approved_ratings": {
+    "entidade_correta": true,
+    "predicado_correto": true,
+    "direcao_relacao_correta": true,
+    "fidelidade_semantica": true
+  },
   "approved_triples": [
     "wd:Q8502 kg:be wd:Q13196193 ."
   ],
